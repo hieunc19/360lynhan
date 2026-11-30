@@ -2,7 +2,7 @@ var APP_DATA = {
   "scenes": [
     {
       "id": "0-01_bentrong",
-      "name": "01_bentrong",
+      "name": "Gian cột gỗ cạnh bảng công đức",
       "levels": [
         {
           "tileSize": 256,
@@ -40,7 +40,7 @@ var APP_DATA = {
     },
     {
       "id": "1-01_toancanh",
-      "name": "01_toancanh",
+      "name": "Toàn cảnh sân gạch",
       "levels": [
         {
           "tileSize": 256,
@@ -84,7 +84,7 @@ var APP_DATA = {
     },
     {
       "id": "2-02_bentrong",
-      "name": "02_bentrong",
+      "name": "Lối hẹp cạnh ban thờ",
       "levels": [
         {
           "tileSize": 256,
@@ -122,7 +122,7 @@ var APP_DATA = {
     },
     {
       "id": "3-03_bentrong",
-      "name": "03_bentrong",
+      "name": "Gian thờ sau cửa gỗ",
       "levels": [
         {
           "tileSize": 256,
@@ -166,7 +166,7 @@ var APP_DATA = {
     },
     {
       "id": "4-04_san",
-      "name": "04_san",
+      "name": "Sân trước bậc đá",
       "levels": [
         {
           "tileSize": 256,
@@ -210,7 +210,7 @@ var APP_DATA = {
     },
     {
       "id": "5-05_san",
-      "name": "05_san",
+      "name": "Sân bên hàng cau",
       "levels": [
         {
           "tileSize": 256,
@@ -254,7 +254,7 @@ var APP_DATA = {
     },
     {
       "id": "6-06_san",
-      "name": "06_san",
+      "name": "Sân cạnh bể non bộ",
       "levels": [
         {
           "tileSize": 256,
@@ -304,7 +304,7 @@ var APP_DATA = {
     },
     {
       "id": "7-07_san",
-      "name": "07_san",
+      "name": "Vườn tượng đá",
       "levels": [
         {
           "tileSize": 256,
@@ -348,7 +348,7 @@ var APP_DATA = {
     },
     {
       "id": "8-08_cong",
-      "name": "08_cong",
+      "name": "Lối lát bê tông cạnh sân",
       "levels": [
         {
           "tileSize": 256,
@@ -398,7 +398,7 @@ var APP_DATA = {
     },
     {
       "id": "9-09_cong",
-      "name": "09_cong",
+      "name": "Lối dẫn qua cổng hai mái",
       "levels": [
         {
           "tileSize": 256,
@@ -442,7 +442,7 @@ var APP_DATA = {
     },
     {
       "id": "10-10_cong",
-      "name": "10_cong",
+      "name": "Cổng hai mái cạnh sân gạch",
       "levels": [
         {
           "tileSize": 256,
@@ -486,7 +486,7 @@ var APP_DATA = {
     },
     {
       "id": "11-11_bentrong",
-      "name": "11_bentrong",
+      "name": "Gian cạnh trống hoa văn sao",
       "levels": [
         {
           "tileSize": 256,
@@ -518,13 +518,19 @@ var APP_DATA = {
           "pitch": 0.4722088989378328,
           "rotation": 0,
           "target": "15-15_bentrong"
+        },
+        {
+          "yaw": 2.207195946899554,
+          "pitch": 0.2899303382177685,
+          "rotation": 0,
+          "target": "17-17_bentrong"
         }
       ],
       "infoHotspots": []
     },
     {
       "id": "12-12_bentrong",
-      "name": "12_bentrong",
+      "name": "Gian cạnh chiếc chiêng",
       "levels": [
         {
           "tileSize": 256,
@@ -562,7 +568,7 @@ var APP_DATA = {
     },
     {
       "id": "13-13_bentrong",
-      "name": "13_bentrong",
+      "name": "Ban thờ trên bệ cao",
       "levels": [
         {
           "tileSize": 256,
@@ -600,7 +606,7 @@ var APP_DATA = {
     },
     {
       "id": "14-14_bentrong",
-      "name": "14_bentrong",
+      "name": "Ban thờ bên vách gỗ",
       "levels": [
         {
           "tileSize": 256,
@@ -644,7 +650,7 @@ var APP_DATA = {
     },
     {
       "id": "15-15_bentrong",
-      "name": "15_bentrong",
+      "name": "Gian thờ có lọng vàng",
       "levels": [
         {
           "tileSize": 256,
@@ -700,7 +706,7 @@ var APP_DATA = {
     },
     {
       "id": "16-16_bentrong",
-      "name": "16_bentrong",
+      "name": "Ban thờ và đôi bình lam",
       "levels": [
         {
           "tileSize": 256,
@@ -756,7 +762,7 @@ var APP_DATA = {
     },
     {
       "id": "17-17_bentrong",
-      "name": "17_bentrong",
+      "name": "Hiên cột gỗ mở ra sân",
       "levels": [
         {
           "tileSize": 256,
@@ -794,6 +800,12 @@ var APP_DATA = {
           "pitch": 0.21626043042314436,
           "rotation": 0,
           "target": "1-01_toancanh"
+        },
+        {
+          "yaw": 2.8939495414650587,
+          "pitch": 0.2067444196415984,
+          "rotation": 0,
+          "target": "11-11_bentrong"
         }
       ],
       "infoHotspots": []
