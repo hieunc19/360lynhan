@@ -9,6 +9,27 @@
       .replace(/[\s_]+/g, '');
   }
 
+  const sceneDisplayNames = {
+    '0-01_bentrong': 'Hành lang chính',
+    '1-01_toancanh': 'Toàn cảnh di tích',
+    '2-02_bentrong': 'Hành lang nội',
+    '3-03_bentrong': 'Không gian thờ tự',
+    '4-04_san': 'Sân trước',
+    '5-05_san': 'Sân trong',
+    '6-06_san': 'Góc nhìn sân phía trong',
+    '7-07_san': 'Góc nhìn sân phụ',
+    '8-08_cong': 'Cổng di tích',
+    '9-09_cong': 'Lối ra cổng',
+    '10-10_cong': 'Lối vào di tích',
+    '11-11_bentrong': 'Không gian bên trong',
+    '12-12_bentrong': 'Không gian nội góc khác',
+    '13-13_bentrong': 'Không gian thờ tự phía sau',
+    '14-14_bentrong': 'Không gian thờ tự góc nhìn',
+    '15-15_bentrong': 'Gian thờ chính',
+    '16-16_bentrong': 'Gian thờ chính góc nhìn',
+    '17-17_bentrong': 'Cổng vào di tích'
+  };
+
   document.addEventListener('DOMContentLoaded', () => {
     const menu = document.getElementById('ui-menu');
     if (!menu || !menu.hidden) return;
@@ -27,6 +48,9 @@
     const canSwitchScene = typeof window.findSceneById === 'function' && typeof window.switchScene === 'function';
     const idByScene = new Map();
     const items = new Map();
+    const nativeLabels = new Map(Array.from(document.querySelectorAll('#sceneList .scene'), link =>
+      [link.dataset.id, link.querySelector('.text')]
+    ));
     let activeItem;
     let revealOnOpen = false;
     let expanded = false;
@@ -48,10 +72,13 @@
       const row = template.content.firstElementChild.cloneNode(true);
       const button = row.querySelector('button');
       const target = canSwitchScene ? window.findSceneById(scene.id) : null;
+      const displayName = window.NARRATION_DATA?.[scene.id]?.title || sceneDisplayNames[scene.id] || scene.name;
+      const nativeLabel = nativeLabels.get(scene.id);
+      if (nativeLabel) nativeLabel.textContent = displayName;
       button.dataset.sceneId = scene.id;
       button.disabled = !target?.scene;
-      button.querySelector('.tour-menu-scene-name').textContent = scene.name;
-      items.set(scene.id, { row, button, target, searchName: normalizeSearch(scene.name) });
+      button.querySelector('.tour-menu-scene-name').textContent = displayName;
+      items.set(scene.id, { row, button, target, searchName: normalizeSearch(displayName) });
       fragment.append(row);
     }
     list.append(fragment);
