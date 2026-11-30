@@ -1,0 +1,12 @@
+/* ==========================================================================
+   MODULE 4: CONTROLS & UTILITY BAR STYLES
+   Phụ trách: NGƯỜI 4 (Nhánh: feature/module-4-controls)
+   Phạm vi:
+     - Định kiểu cho vùng #ui-controls (thanh công cụ: xoay tự động, toàn màn hình, âm thanh, la bàn, zoom)
+     - Trạng thái hover, active và tooltip của các nút điều khiển
+   Quy ước:
+     - Tận dụng biến CSS từ css/theme.css (var(--accent-gold), var(--bg-overlay),...)
+     - Tuyệt đối không can thiệp class của các module khác.
+   ========================================================================== */
+
+/* Viết CSS của Người 4 bên dưới dòng này */

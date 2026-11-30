@@ -1,0 +1,12 @@
+/* ==========================================================================
+   MODULE 3: POPUP & MODAL INFO STYLES
+   Phụ trách: NGƯỜI 3 (Nhánh: feature/module-3-popup)
+   Phạm vi:
+     - Định kiểu cho vùng #ui-popup (hộp thoại chi tiết di tích, hình ảnh tư liệu, video thuyết minh)
+     - Hiệu ứng mở/đóng modal, responsive trên mobile/tablet
+   Quy ước:
+     - Tận dụng biến CSS từ css/theme.css (var(--accent-gold), var(--bg-overlay),...)
+     - Tuyệt đối không can thiệp class của các module khác.
+   ========================================================================== */
+
+/* Viết CSS của Người 3 bên dưới dòng này */

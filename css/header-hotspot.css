@@ -1,0 +1,12 @@
+/* ==========================================================================
+   MODULE 1: HEADER & HOTSPOT STYLES
+   Phụ trách: NGƯỜI 1 (Nhánh: feature/module-1-header-hotspot)
+   Phạm vi: 
+     - Định kiểu cho vùng #ui-header (thanh tiêu đề, logo, thông tin di tích)
+     - Định kiểu giao diện mở rộng cho các hotspot tương tác (nếu có)
+   Quy ước:
+     - Tận dụng biến CSS từ css/theme.css (var(--accent-gold), var(--bg-overlay),...)
+     - Tuyệt đối không can thiệp class của các module khác.
+   ========================================================================== */
+
+/* Viết CSS của Người 1 bên dưới dòng này */

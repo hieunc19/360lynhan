@@ -1,0 +1,12 @@
+/* ==========================================================================
+   MODULE 2: MENU & SCENE LIST STYLES
+   Phụ trách: NGƯỜI 2 (Nhánh: feature/module-2-menu)
+   Phạm vi:
+     - Định kiểu cho vùng #ui-menu (danh sách cảnh, drawer menu, thumbnail view)
+     - Hiển thị danh mục các điểm tham quan / danh lam thắng cảnh
+   Quy ước:
+     - Tận dụng biến CSS từ css/theme.css (var(--accent-gold), var(--bg-overlay),...)
+     - Tuyệt đối không can thiệp class của các module khác.
+   ========================================================================== */
+
+/* Viết CSS của Người 2 bên dưới dòng này */

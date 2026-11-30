@@ -1,0 +1,55 @@
+/* ==========================================================================
+   THEME.CSS - HỆ THỐNG BIẾN MÀU & THIẾT KẾ NỀN TẢNG (DESIGN SYSTEM)
+   Phong cách: Trang trọng, tinh tế, chuẩn Virtual Tour di tích & kiến trúc cao cấp.
+   Quy tắc: Dùng chung cho toàn bộ dự án, các module không ghi đè trực tiếp.
+   ========================================================================== */
+
+:root {
+  /* --- Bảng màu nền (Dark Semi-transparent Surfaces) --- */
+  --bg-overlay: rgba(18, 22, 28, 0.78);
+  --bg-surface: rgba(24, 29, 37, 0.85);
+  --bg-surface-elevated: rgba(30, 37, 47, 0.92);
+  --bg-glass: rgba(18, 22, 28, 0.65);
+
+  /* --- Bảng màu chữ (Typography Colors) --- */
+  --text-primary: #F8FAFC;    /* Trắng ngà sang trọng, tương phản cao */
+  --text-secondary: #CBD5E1;  /* Xám bạc tinh tế cho mô tả, phụ đề */
+  --text-muted: #94A3B8;      /* Xám trung tính cho thông tin bổ trợ */
+
+  /* --- Điểm nhấn vàng đồng (Monument Gold Accent) --- */
+  --accent-gold: #C8A96E;           /* Vàng đồng chủ đạo */
+  --accent-gold-hover: #D4B982;     /* Vàng đồng sáng khi hover */
+  --accent-gold-active: #B59556;    /* Vàng đồng trầm khi click */
+  --accent-gold-soft: rgba(200, 169, 110, 0.15); /* Nền mờ điểm nhấn */
+
+  /* --- Viền & Ngăn cách (Borders & Dividers) --- */
+  --border-subtle: rgba(200, 169, 110, 0.25); /* Viền vàng đồng tinh tế */
+  --border-glass: rgba(255, 255, 255, 0.10);  /* Viền kính mờ */
+  --border-focus: #C8A96E;
+
+  /* --- Bo góc (Corner Radii) --- */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* --- Hiệu ứng đổ bóng & Kính mờ (Shadows & Backdrop Blur) --- */
+  --backdrop-blur: blur(12px);
+  --shadow-elevation: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --shadow-gold-subtle: 0 0 16px rgba(200, 169, 110, 0.20);
+
+  /* --- Font chữ & Typography --- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* --- Chuyển động (Transitions) --- */
+  --transition-fast: 0.18s ease;
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* --- Phân tầng z-index hệ thống --- */
+  --z-pano: 1;
+  --z-controls: 20;
+  --z-header: 30;
+  --z-menu: 40;
+  --z-popup: 50;
+  --z-modal: 100;
+}
