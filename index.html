@@ -1,167 +1,175 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-<title>360 ly nhan</title>
-<meta charset="utf-8">
-<meta name="viewport" content="target-densitydpi=device-dpi, width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, minimal-ui" />
-<style> @-ms-viewport { width: device-width; } </style>
-<link rel="stylesheet" href="vendor/reset.min.css">
-<link rel="stylesheet" href="style.css">
-<!-- === [HỆ THỐNG GIAO DIỆN & MODULES ĐỘC LẬP] === -->
-<link rel="stylesheet" href="css/theme.css">
-<link rel="stylesheet" href="css/header-hotspot.css">
-<link rel="stylesheet" href="css/menu.css">
-<link rel="stylesheet" href="css/popup.css">
-<link rel="stylesheet" href="css/controls.css">
+  <title>360 ly nhan</title>
+  <meta charset="utf-8">
+  <meta name="viewport"
+    content="target-densitydpi=device-dpi, width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, minimal-ui" />
+  <style>
+    @-ms-viewport {
+      width: device-width;
+    }
+  </style>
+  <link rel="stylesheet" href="vendor/reset.min.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- === [HỆ THỐNG GIAO DIỆN & MODULES ĐỘC LẬP] === -->
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/header-hotspot.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/popup.css">
+  <link rel="stylesheet" href="css/controls.css">
 </head>
+
 <body class="multiple-scenes ">
 
-<div id="pano"></div>
+  <div id="pano"></div>
 
-<!-- === [START: MODULE_1_HEADER] AI CHỈ SỬA TRONG VÙNG NÀY === -->
-<div id="ui-header"></div>
-<!-- === [END: MODULE_1_HEADER] === -->
+  <!-- === [START: MODULE_1_HEADER] AI CHỈ SỬA TRONG VÙNG NÀY === -->
+  <div id="ui-header"></div>
+  <!-- === [END: MODULE_1_HEADER] === -->
 
-<!-- === [START: MODULE_2_MENU] AI CHỈ SỬA TRONG VÙNG NÀY === -->
-<div id="ui-menu"></div>
-<!-- === [END: MODULE_2_MENU] === -->
+  <!-- === [START: MODULE_2_MENU] AI CHỈ SỬA TRONG VÙNG NÀY === -->
+  <div id="ui-menu"></div>
+  <!-- === [END: MODULE_2_MENU] === -->
 
-<!-- === [START: MODULE_3_POPUP] AI CHỈ SỬA TRONG VÙNG NÀY === -->
-<div id="ui-popup"></div>
-<!-- === [END: MODULE_3_POPUP] === -->
+  <!-- === [START: MODULE_3_POPUP] AI CHỈ SỬA TRONG VÙNG NÀY === -->
+  <div id="ui-popup"></div>
+  <!-- === [END: MODULE_3_POPUP] === -->
 
-<!-- === [START: MODULE_4_CONTROLS] AI CHỈ SỬA TRONG VÙNG NÀY === -->
-<div id="ui-controls"></div>
-<!-- === [END: MODULE_4_CONTROLS] === -->
+  <!-- === [START: MODULE_4_CONTROLS] AI CHỈ SỬA TRONG VÙNG NÀY === -->
+  <div id="ui-controls"></div>
+  <!-- === [END: MODULE_4_CONTROLS] === -->
 
-<div id="sceneList">
-  <ul class="scenes">
-    
+  <div id="sceneList">
+    <ul class="scenes">
+
       <a href="javascript:void(0)" class="scene" data-id="0-01_bentrong">
         <li class="text">01_bentrong</li>
       </a>
-    
+
       <a href="javascript:void(0)" class="scene" data-id="1-01_toancanh">
         <li class="text">01_toancanh</li>
       </a>
-    
+
       <a href="javascript:void(0)" class="scene" data-id="2-02_bentrong">
         <li class="text">02_bentrong</li>
       </a>
-    
+
       <a href="javascript:void(0)" class="scene" data-id="3-03_bentrong">
         <li class="text">03_bentrong</li>
       </a>
-    
+
       <a href="javascript:void(0)" class="scene" data-id="4-04_san">
         <li class="text">04_san</li>
       </a>
-    
+
       <a href="javascript:void(0)" class="scene" data-id="5-05_san">
         <li class="text">05_san</li>
       </a>
-    
+
       <a href="javascript:void(0)" class="scene" data-id="6-06_san">
         <li class="text">06_san</li>
       </a>
-    
+
       <a href="javascript:void(0)" class="scene" data-id="7-07_san">
         <li class="text">07_san</li>
       </a>
-    
+
       <a href="javascript:void(0)" class="scene" data-id="8-08_cong">
         <li class="text">08_cong</li>
       </a>
-    
+
       <a href="javascript:void(0)" class="scene" data-id="9-09_cong">
         <li class="text">09_cong</li>
       </a>
-    
+
       <a href="javascript:void(0)" class="scene" data-id="10-10_cong">
         <li class="text">10_cong</li>
       </a>
-    
+
       <a href="javascript:void(0)" class="scene" data-id="11-11_bentrong">
         <li class="text">11_bentrong</li>
       </a>
-    
+
       <a href="javascript:void(0)" class="scene" data-id="12-12_bentrong">
         <li class="text">12_bentrong</li>
       </a>
-    
+
       <a href="javascript:void(0)" class="scene" data-id="13-13_bentrong">
         <li class="text">13_bentrong</li>
       </a>
-    
+
       <a href="javascript:void(0)" class="scene" data-id="14-14_bentrong">
         <li class="text">14_bentrong</li>
       </a>
-    
+
       <a href="javascript:void(0)" class="scene" data-id="15-15_bentrong">
         <li class="text">15_bentrong</li>
       </a>
-    
+
       <a href="javascript:void(0)" class="scene" data-id="16-16_bentrong">
         <li class="text">16_bentrong</li>
       </a>
-    
+
       <a href="javascript:void(0)" class="scene" data-id="17-17_bentrong">
         <li class="text">17_bentrong</li>
       </a>
-    
-  </ul>
-</div>
 
-<div id="titleBar">
-  <h1 class="sceneName"></h1>
-</div>
+    </ul>
+  </div>
 
-<a href="javascript:void(0)" id="autorotateToggle">
-  <img class="icon off" src="img/play.png">
-  <img class="icon on" src="img/pause.png">
-</a>
+  <div id="titleBar">
+    <h1 class="sceneName"></h1>
+  </div>
 
-<a href="javascript:void(0)" id="fullscreenToggle">
-  <img class="icon off" src="img/fullscreen.png">
-  <img class="icon on" src="img/windowed.png">
-</a>
+  <a href="javascript:void(0)" id="autorotateToggle">
+    <img class="icon off" src="img/play.png">
+    <img class="icon on" src="img/pause.png">
+  </a>
 
-<a href="javascript:void(0)" id="sceneListToggle">
-  <img class="icon off" src="img/expand.png">
-  <img class="icon on" src="img/collapse.png">
-</a>
+  <a href="javascript:void(0)" id="fullscreenToggle">
+    <img class="icon off" src="img/fullscreen.png">
+    <img class="icon on" src="img/windowed.png">
+  </a>
 
-<a href="javascript:void(0)" id="viewUp" class="viewControlButton viewControlButton-1">
-  <img class="icon" src="img/up.png">
-</a>
-<a href="javascript:void(0)" id="viewDown" class="viewControlButton viewControlButton-2">
-  <img class="icon" src="img/down.png">
-</a>
-<a href="javascript:void(0)" id="viewLeft" class="viewControlButton viewControlButton-3">
-  <img class="icon" src="img/left.png">
-</a>
-<a href="javascript:void(0)" id="viewRight" class="viewControlButton viewControlButton-4">
-  <img class="icon" src="img/right.png">
-</a>
-<a href="javascript:void(0)" id="viewIn" class="viewControlButton viewControlButton-5">
-  <img class="icon" src="img/plus.png">
-</a>
-<a href="javascript:void(0)" id="viewOut" class="viewControlButton viewControlButton-6">
-  <img class="icon" src="img/minus.png">
-</a>
+  <a href="javascript:void(0)" id="sceneListToggle">
+    <img class="icon off" src="img/expand.png">
+    <img class="icon on" src="img/collapse.png">
+  </a>
 
-<script src="vendor/screenfull.min.js" ></script>
-<script src="vendor/bowser.min.js" ></script>
-<script src="vendor/marzipano.js" ></script>
+  <a href="javascript:void(0)" id="viewUp" class="viewControlButton viewControlButton-1">
+    <img class="icon" src="img/up.png">
+  </a>
+  <a href="javascript:void(0)" id="viewDown" class="viewControlButton viewControlButton-2">
+    <img class="icon" src="img/down.png">
+  </a>
+  <a href="javascript:void(0)" id="viewLeft" class="viewControlButton viewControlButton-3">
+    <img class="icon" src="img/left.png">
+  </a>
+  <a href="javascript:void(0)" id="viewRight" class="viewControlButton viewControlButton-4">
+    <img class="icon" src="img/right.png">
+  </a>
+  <a href="javascript:void(0)" id="viewIn" class="viewControlButton viewControlButton-5">
+    <img class="icon" src="img/plus.png">
+  </a>
+  <a href="javascript:void(0)" id="viewOut" class="viewControlButton viewControlButton-6">
+    <img class="icon" src="img/minus.png">
+  </a>
 
-<script src="data.js"></script>
-<script src="index.js"></script>
+  <script src="vendor/screenfull.min.js"></script>
+  <script src="vendor/bowser.min.js"></script>
+  <script src="vendor/marzipano.js"></script>
 
-<!-- === [SCRIPTS MODULES ĐỘC LẬP - CHẠY SAU KHI LÕI TOUR ĐÃ SẴN SÀNG] === -->
-<script src="js/header-hotspot.js"></script>
-<script src="js/menu.js"></script>
-<script src="js/popup.js"></script>
-<script src="js/controls.js"></script>
+  <script src="data.js"></script>
+  <script src="index.js"></script>
+
+  <!-- === [SCRIPTS MODULES ĐỘC LẬP - CHẠY SAU KHI LÕI TOUR ĐÃ SẴN SÀNG] === -->
+  <script src="js/header-hotspot.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/popup.js"></script>
+  <script src="js/controls.js"></script>
 
 </body>
+
 </html>
