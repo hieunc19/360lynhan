@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="css/menu.css">
   <link rel="stylesheet" href="css/popup.css">
   <link rel="stylesheet" href="css/controls.css">
+  <link rel="stylesheet" href="css/scene-carousel.css">
 </head>
 
 <body class="multiple-scenes ">
@@ -157,6 +158,28 @@
   <div id="ui-controls"></div>
   <!-- === [END: MODULE_4_CONTROLS] === -->
 
+  <section id="scene-carousel" class="scene-carousel" aria-label="Danh sách cảnh" data-open="true"
+    aria-hidden="false">
+    <button class="scene-carousel-arrow scene-carousel-previous" type="button" aria-label="Cảnh trước">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="m15 4-8 8 8 8"></path>
+      </svg>
+    </button>
+    <div class="scene-carousel-viewport">
+      <div class="scene-carousel-track" role="group" aria-label="Chọn cảnh tham quan"></div>
+    </div>
+    <button class="scene-carousel-arrow scene-carousel-next" type="button" aria-label="Cảnh tiếp theo">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="m9 4 8 8-8 8"></path>
+      </svg>
+    </button>
+    <button class="scene-carousel-close" type="button" aria-label="Đóng danh sách cảnh">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="m6 6 12 12M18 6 6 18"></path>
+      </svg>
+    </button>
+  </section>
+
   <div id="sceneList">
     <ul class="scenes">
 
@@ -287,6 +310,7 @@
   <script src="js/menu.js"></script>
   <script src="js/popup.js"></script>
   <script src="js/controls.js"></script>
+  <script src="js/scene-carousel.js"></script>
 
 </body>
 
