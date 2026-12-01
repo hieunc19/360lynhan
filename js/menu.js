@@ -79,7 +79,11 @@
       button.disabled = !target?.scene;
       button.querySelector('.tour-menu-scene-name').textContent = displayName;
       items.set(scene.id, { row, button, target, searchName: normalizeSearch(displayName) });
-      fragment.append(row);
+      if (scene.id === '1-01_toancanh') {
+        fragment.prepend(row);
+      } else {
+        fragment.append(row);
+      }
     }
     list.append(fragment);
 
