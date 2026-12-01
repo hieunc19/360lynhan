@@ -50,7 +50,7 @@ body.ui-hidden #ui-header {
   box-shadow: var(--shadow-elevation);
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 3px;
 }
 
@@ -68,6 +68,9 @@ body.ui-hidden #ui-header {
 }
 
 .header-site-title {
+  display: block;
+  width: var(--header-scene-line-width, max-content);
+  max-width: min(320px, 72vw);
   font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 500;
@@ -76,16 +79,18 @@ body.ui-hidden #ui-header {
   color: var(--accent-gold);
   opacity: 0.9;
   line-height: 1.2;
-  text-align: right;
+  text-align: left;
+  white-space: normal;
 }
 
 .header-scene-name {
+  display: block;
   font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 500;
   color: var(--text-primary);
   line-height: 1.3;
-  text-align: right;
+  text-align: left;
   max-width: min(320px, 72vw);
   overflow: hidden;
   text-overflow: ellipsis;
