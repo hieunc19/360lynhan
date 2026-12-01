@@ -387,7 +387,7 @@
   }
 
   // Display the initial scene.
-  switchScene(scenes[0]);
+  switchScene(findSceneById('1-01_toancanh') || scenes[0]);
 
   // =========================================================================
   // EXPOSE GLOBAL API CHO CÁC MODULE UI NGOẠI VI
