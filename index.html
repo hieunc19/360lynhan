@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="css/menu.css">
   <link rel="stylesheet" href="css/popup.css">
   <link rel="stylesheet" href="css/controls.css">
+  <link rel="stylesheet" href="css/scene-carousel.css">
 </head>
 
 <body class="multiple-scenes ">
@@ -26,7 +27,12 @@
   <div id="pano"></div>
 
   <!-- === [START: MODULE_1_HEADER] AI CHỈ SỬA TRONG VÙNG NÀY === -->
-  <div id="ui-header"></div>
+  <div id="ui-header" role="region" aria-label="Tiêu đề không gian tham quan">
+    <div class="header-wrapper">
+      <span class="header-site-title">Di tích Lịch sử Văn hóa Lý Nhân</span>
+      <span class="header-scene-name" id="header-scene-name-display" aria-live="polite"></span>
+    </div>
+  </div>
   <!-- === [END: MODULE_1_HEADER] === -->
 
   <!-- === [START: MODULE_2_MENU] AI CHỈ SỬA TRONG VÙNG NÀY === -->
@@ -111,21 +117,6 @@
                 </svg>
               </button>
             </li>
-            <li>
-              <a class="tour-menu-item tour-menu-admin" href="admin.html">
-                <svg class="tour-menu-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
-                  focusable="false">
-                  <path d="M12 3.5 19 6v5.2c0 4.3-2.7 7.3-7 9.3-4.3-2-7-5-7-9.3V6l7-2.5Z" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-                <span>Quản trị thư viện ảnh</span>
-                <svg class="tour-menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <path d="m10 6 6 6-6 6" />
-                </svg>
-              </a>
-            </li>
           </ul>
         </section>
       </div>
@@ -157,6 +148,28 @@
   <!-- === [START: MODULE_4_CONTROLS] AI CHỈ SỬA TRONG VÙNG NÀY === -->
   <div id="ui-controls"></div>
   <!-- === [END: MODULE_4_CONTROLS] === -->
+
+  <section id="scene-carousel" class="scene-carousel" aria-label="Danh sách cảnh" data-open="true"
+    aria-hidden="false">
+    <button class="scene-carousel-arrow scene-carousel-previous" type="button" aria-label="Cảnh trước">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="m15 4-8 8 8 8"></path>
+      </svg>
+    </button>
+    <div class="scene-carousel-viewport">
+      <div class="scene-carousel-track" role="group" aria-label="Chọn cảnh tham quan"></div>
+    </div>
+    <button class="scene-carousel-arrow scene-carousel-next" type="button" aria-label="Cảnh tiếp theo">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="m9 4 8 8-8 8"></path>
+      </svg>
+    </button>
+    <button class="scene-carousel-close" type="button" aria-label="Đóng danh sách cảnh">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="m6 6 12 12M18 6 6 18"></path>
+      </svg>
+    </button>
+  </section>
 
   <div id="sceneList">
     <ul class="scenes">
@@ -220,6 +233,7 @@
       <a href="javascript:void(0)" class="scene" data-id="14-14_bentrong">
         <li class="text">14_bentrong</li>
       </a>
+      
       <a href="javascript:void(0)" class="scene" data-id="15-15_bentrong">
         <li class="text">15_bentrong</li>
       </a>
@@ -287,6 +301,7 @@
   <script src="js/menu.js"></script>
   <script src="js/popup.js"></script>
   <script src="js/controls.js"></script>
+  <script src="js/scene-carousel.js"></script>
 
 </body>
 

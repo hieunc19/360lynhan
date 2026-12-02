@@ -25,7 +25,7 @@ body.popup-open {
   right: 26px;
   bottom: 26px;
   z-index: var(--z-popup);
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: 10px;
   min-height: 46px;

@@ -21,6 +21,7 @@
     var rotateButton;
     var fullscreenButton;
     var narrationButton;
+    var scenesButton;
     var interfaceButton;
     var toolbar;
     var statusElement;
@@ -39,6 +40,9 @@
         '<button class="control-button" id="control-narration" type="button" aria-label="Mở thuyết minh di sản" aria-expanded="false" aria-controls="tour-narration" data-tooltip="Mở thuyết minh di sản">' +
           '<svg viewBox="0 0 24 24" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M4 14v-2a8 8 0 0 1 16 0v2"></path><rect x="4" y="12" width="4" height="7" rx="2"></rect><rect x="16" y="12" width="4" height="7" rx="2"></rect></svg>' +
         '</button>' +
+        '<button class="control-button" id="control-scenes" type="button" aria-label="Ẩn danh sách cảnh" aria-controls="scene-carousel" aria-pressed="true" data-tooltip="Danh sách cảnh">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="M8 9h8M8 12h8M8 15h5"></path></svg>' +
+        '</button>' +
         '<button class="control-button" id="control-ui-toggle" type="button" aria-label="Ẩn giao diện" aria-pressed="false" data-tooltip="Ẩn giao diện">' +
           '<svg class="icon-off" viewBox="0 0 24 24" stroke-width="1.6" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6z"></path><circle cx="12" cy="12" r="2.7"></circle><path d="m4 4 16 16"></path></svg>' +
           '<svg class="icon-on" viewBox="0 0 24 24" stroke-width="1.6" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6z"></path><circle cx="12" cy="12" r="2.7"></circle></svg>' +
@@ -50,6 +54,7 @@
     rotateButton = document.getElementById('control-autorotate');
     fullscreenButton = document.getElementById('control-fullscreen');
     narrationButton = document.getElementById('control-narration');
+    scenesButton = document.getElementById('control-scenes');
     interfaceButton = document.getElementById('control-ui-toggle');
     statusElement = container.querySelector('.controls-status');
 
@@ -73,6 +78,13 @@
 
     setupFullscreen();
     var closeNarration = setupNarration(container, narrationButton, showStatus);
+    scenesButton.addEventListener('click', function() {
+      window.dispatchEvent(new CustomEvent('toggle-scene-carousel'));
+    });
+    window.addEventListener('scene-carousel-state', function(event) {
+      var isOpen = !!(event.detail && event.detail.open);
+      setButtonState(scenesButton, isOpen, 'Hiện danh sách cảnh', 'Ẩn danh sách cảnh');
+    });
     interfaceButton.addEventListener('click', toggleInterface);
     updateInterfaceButton();
 
