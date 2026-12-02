@@ -46,6 +46,7 @@
       previousFocus = document.activeElement;
     }
     setActiveTab(activeTab);
+    if (activeTab === 'gallery') loadPublicGallery();
     backdrop.hidden = false;
     backdrop.setAttribute('aria-hidden', 'false');
     document.body.classList.add('popup-open');
@@ -101,6 +102,50 @@
     canvas.style.width = Math.min(860, stage.clientWidth) * mapZoom + 'px';
     backdrop.querySelector('.popup-map-zoom-value').textContent =
       Math.round(mapZoom * 100) + '%';
+  }
+
+  async function loadPublicGallery() {
+    if (!backdrop) return;
+    var grid = backdrop.querySelector('.popup-gallery-grid');
+    var status = backdrop.querySelector('.popup-gallery-status');
+    if (!grid || !status) return;
+
+    status.hidden = false;
+    status.textContent = 'Đang tải thư viện ảnh…';
+    try {
+      var response = await fetch('/api/gallery', { headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error('gallery request failed');
+      var images = await response.json();
+      if (!Array.isArray(images)) throw new Error('invalid gallery response');
+
+      grid.replaceChildren();
+      images.forEach(function(item) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'popup-gallery-item';
+        button.dataset.image = item.imageUrl;
+        button.dataset.caption = item.name;
+        button.dataset.description = item.description || '';
+
+        var image = document.createElement('img');
+        image.src = item.imageUrl;
+        image.alt = item.name;
+        image.loading = 'lazy';
+
+        var title = document.createElement('span');
+        title.textContent = item.name;
+        var description = document.createElement('small');
+        description.textContent = item.description || '';
+        button.append(image, title, description);
+        grid.append(button);
+      });
+      status.hidden = images.length > 0;
+      status.textContent = images.length ? '' : 'Thư viện ảnh hiện chưa có ảnh đang hiển thị.';
+    } catch (error) {
+      grid.replaceChildren();
+      status.hidden = false;
+      status.textContent = 'Không tải được thư viện ảnh. Vui lòng thử lại sau.';
+    }
   }
 
   function initializePopup() {
@@ -260,50 +305,8 @@
                 </div>
                 <p>Chọn một khung hình để xem kích thước lớn.</p>
               </div>
-              <div class="popup-gallery-grid">
-                <button class="popup-gallery-item" type="button"
-                  data-image="tiles/1-01_toancanh/preview.jpg"
-                  data-caption="Toàn cảnh khu di tích">
-                  <img src="tiles/1-01_toancanh/preview.jpg"
-                    alt="Toàn cảnh khu di tích" loading="lazy">
-                  <span>Toàn cảnh khu di tích</span>
-                </button>
-                <button class="popup-gallery-item" type="button"
-                  data-image="tiles/0-01_congvao/preview.jpg"
-                  data-caption="Cổng vào khu di tích">
-                  <img src="tiles/0-01_congvao/preview.jpg"
-                    alt="Cổng vào khu di tích" loading="lazy">
-                  <span>Cổng vào</span>
-                </button>
-                <button class="popup-gallery-item" type="button"
-                  data-image="tiles/4-04_san/preview.jpg"
-                  data-caption="Không gian sân di tích">
-                  <img src="tiles/4-04_san/preview.jpg"
-                    alt="Không gian sân di tích" loading="lazy">
-                  <span>Không gian sân</span>
-                </button>
-                <button class="popup-gallery-item" type="button"
-                  data-image="tiles/8-08_cong/preview.jpg"
-                  data-caption="Chi tiết cổng và kiến trúc">
-                  <img src="tiles/8-08_cong/preview.jpg"
-                    alt="Chi tiết cổng và kiến trúc" loading="lazy">
-                  <span>Nét kiến trúc</span>
-                </button>
-                <button class="popup-gallery-item" type="button"
-                  data-image="tiles/11-11_bentrong/preview.jpg"
-                  data-caption="Không gian bên trong di tích">
-                  <img src="tiles/11-11_bentrong/preview.jpg"
-                    alt="Không gian bên trong di tích" loading="lazy">
-                  <span>Không gian bên trong</span>
-                </button>
-                <button class="popup-gallery-item" type="button"
-                  data-image="tiles/7-07_san/preview.jpg"
-                  data-caption="Góc nhìn từ sân di tích">
-                  <img src="tiles/7-07_san/preview.jpg"
-                    alt="Góc nhìn từ sân di tích" loading="lazy">
-                  <span>Góc nhìn sân di tích</span>
-                </button>
-              </div>
+              <p class="popup-gallery-status" role="status" aria-live="polite">Đang tải thư viện ảnh…</p>
+              <div class="popup-gallery-grid"></div>
             </section>
           </div>
 
@@ -343,7 +346,9 @@
       } else if (!lightbox.hidden && target === lightbox) {
         closeLightbox();
       } else if (tab) {
-        setActiveTab(tab.getAttribute('data-tab'));
+        var tabName = tab.getAttribute('data-tab');
+        setActiveTab(tabName);
+        if (tabName === 'gallery') loadPublicGallery();
       } else if (zoomButton) {
         updateMapZoom(mapZoom + (zoomButton.getAttribute('data-zoom') === 'in' ? 0.2 : -0.2));
       } else if (target.closest('.popup-map-reset')) {
@@ -351,8 +356,10 @@
       } else if (galleryItem) {
         var image = galleryItem.querySelector('img');
         showLightbox(galleryItem.getAttribute('data-image'), image.alt);
+        var caption = galleryItem.getAttribute('data-caption');
+        var description = galleryItem.getAttribute('data-description');
         backdrop.querySelector('.popup-lightbox-caption').textContent =
-          galleryItem.getAttribute('data-caption');
+          caption + (description ? ' — ' + description : '');
       }
     });
 

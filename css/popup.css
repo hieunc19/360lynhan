@@ -485,6 +485,12 @@ body.popup-open {
   font-size: 11px;
 }
 
+#ui-popup .popup-gallery-status {
+  margin: 0 0 16px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
 #ui-popup .popup-gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -531,6 +537,18 @@ body.popup-open {
   font-size: 11px;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+#ui-popup .popup-gallery-item small {
+  display: -webkit-box;
+  overflow: hidden;
+  min-height: 30px;
+  padding: 0 12px 10px;
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 #ui-popup .popup-lightbox {

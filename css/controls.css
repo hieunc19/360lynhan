@@ -2,7 +2,7 @@
 #ui-controls {
   position: fixed;
   right: 24px;
-  bottom: 84px;
+  bottom: 24px;
   z-index: calc(var(--z-popup, 50) + 1);
   pointer-events: none;
   font-family: var(--font-sans, Arial, sans-serif);
@@ -432,7 +432,7 @@ body.popup-open #ui-controls {
 @media (max-width: 767px) {
   #ui-controls {
     right: max(12px, env(safe-area-inset-right, 0px));
-    bottom: max(72px, calc(68px + env(safe-area-inset-bottom, 0px)));
+    bottom: max(12px, env(safe-area-inset-bottom, 0px));
   }
 
   #ui-controls .controls-toolbar {
@@ -457,12 +457,6 @@ body.popup-open #ui-controls {
     width: min(360px, calc(100vw - max(12px, env(safe-area-inset-right, 0px)) - max(12px, env(safe-area-inset-left, 0px))));
     max-height: min(66vh, calc(100vh - 246px));
     max-height: min(66dvh, calc(100dvh - 246px - env(safe-area-inset-bottom, 0px)));
-  }
-}
-
-@media (681px <= width <= 767px) {
-  #ui-controls {
-    bottom: 84px;
   }
 }
 
