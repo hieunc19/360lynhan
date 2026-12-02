@@ -37,7 +37,7 @@
           '<svg class="icon-on" viewBox="0 0 24 24" stroke-width="1.6" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M4 15h5v5M20 15h-5v5"></path></svg>' +
         '</button>' +
         '<button class="control-button" id="control-narration" type="button" aria-label="Mở thuyết minh di sản" aria-expanded="false" aria-controls="tour-narration" data-tooltip="Mở thuyết minh di sản">' +
-          '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14v-2a8 8 0 0 1 16 0v2"></path><rect x="4" y="12" width="4" height="7" rx="2"></rect><rect x="16" y="12" width="4" height="7" rx="2"></rect></svg>' +
+          '<svg viewBox="0 0 24 24" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M4 14v-2a8 8 0 0 1 16 0v2"></path><rect x="4" y="12" width="4" height="7" rx="2"></rect><rect x="16" y="12" width="4" height="7" rx="2"></rect></svg>' +
         '</button>' +
         '<button class="control-button" id="control-ui-toggle" type="button" aria-label="Ẩn giao diện" aria-pressed="false" data-tooltip="Ẩn giao diện">' +
           '<svg class="icon-off" viewBox="0 0 24 24" stroke-width="1.6" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6z"></path><circle cx="12" cy="12" r="2.7"></circle><path d="m4 4 16 16"></path></svg>' +
