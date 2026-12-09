@@ -118,6 +118,17 @@ test('gallery API protects admin and completes 2D image CRUD', async (t) => {
     });
   };
 
+  const adminPage = await fetch(`${baseUrl}/admin`);
+  assert.equal(adminPage.status, 200);
+  assert.match(adminPage.headers.get('content-type'), /^text\/html/);
+  assert.match(await adminPage.text(), /Quản trị thư viện ảnh/);
+  assert.equal((await fetch(`${baseUrl}/admin.css`)).status, 200);
+  assert.equal((await fetch(`${baseUrl}/admin.js`)).status, 200);
+
+  const legacyAdminPage = await fetch(`${baseUrl}/admin.html`, { redirect: 'manual' });
+  assert.equal(legacyAdminPage.status, 308);
+  assert.equal(legacyAdminPage.headers.get('location'), '/admin');
+
   const unauthorized = await request('/api/admin/gallery');
   assert.equal(unauthorized.status, 401);
 

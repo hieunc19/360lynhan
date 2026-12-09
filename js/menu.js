@@ -30,6 +30,48 @@
     '17-17_bentrong': 'Cổng vào di tích'
   };
 
+  const menuLabelOverrides = {
+    '0-01_bentrong': 'Không gian Đại bái',
+    '1-01_toancanh': 'Toàn cảnh sân đình',
+    '2-02_bentrong': 'Hành lang nội tự',
+    '3-03_bentrong': 'Cửa bức bàn vào Hậu cung',
+    '4-04_san': 'Sân trước và thềm đá cổ',
+    '5-05_san': 'Hàng cau và sân vườn',
+    '6-06_san': 'Tiểu cảnh hòn non bộ',
+    '7-07_san': 'Khu trưng bày tượng đá',
+    '8-08_cong': 'Lối dạo khuôn viên',
+    '9-09_cong': 'Đường dẫn vào Nghi môn',
+    '10-10_cong': 'Cổng Nghi môn',
+    '11-11_bentrong': 'Khu vực Trống đại',
+    '12-12_bentrong': 'Khu vực Chiêng đồng',
+    '13-13_bentrong': 'Ban thờ chính',
+    '14-14_bentrong': 'Ban thờ tả hữu',
+    '15-15_bentrong': 'Không gian thờ tự và tàn lọng',
+    '16-16_bentrong': 'Hương án và đôi lục bình',
+    '17-17_bentrong': 'Hàng hiên và cột gỗ lim'
+  };
+  const legacyMenuLabels = {
+    '0-01_bentrong': 'Không gian cột gỗ và bảng công đức',
+    '1-01_toancanh': 'Toàn cảnh sân gạch của di tích',
+    '2-02_bentrong': 'Lối đi bên khu vực ban thờ',
+    '3-03_bentrong': 'Gian thờ phía sau cửa gỗ',
+    '4-04_san': 'Sân trước và bậc đá',
+    '5-05_san': 'Sân bên hàng cau',
+    '6-06_san': 'Sân cạnh bể non bộ',
+    '7-07_san': 'Khu vườn tượng đá',
+    '8-08_cong': 'Lối đi lát bê tông bên sân',
+    '9-09_cong': 'Lối dẫn vào cổng hai mái',
+    '10-10_cong': 'Cổng hai mái bên sân gạch',
+    '11-11_bentrong': 'Không gian đặt trống hoa văn sao',
+    '12-12_bentrong': 'Không gian đặt chiêng',
+    '13-13_bentrong': 'Ban thờ trên bệ cao',
+    '14-14_bentrong': 'Ban thờ bên vách gỗ',
+    '15-15_bentrong': 'Gian thờ có lọng vàng',
+    '16-16_bentrong': 'Ban thờ cùng đôi lục bình lam',
+    '17-17_bentrong': 'Hiên cột gỗ nhìn ra sân'
+  };
+  window.SCENE_DISPLAY_NAMES = Object.freeze(menuLabelOverrides);
+
   document.addEventListener('DOMContentLoaded', () => {
     const menu = document.getElementById('ui-menu');
     if (!menu || !menu.hidden) return;
@@ -72,13 +114,28 @@
       const row = template.content.firstElementChild.cloneNode(true);
       const button = row.querySelector('button');
       const target = canSwitchScene ? window.findSceneById(scene.id) : null;
-      const displayName = window.NARRATION_DATA?.[scene.id]?.title || sceneDisplayNames[scene.id] || scene.name;
+      const existingDisplayName = window.NARRATION_DATA?.[scene.id]?.title || sceneDisplayNames[scene.id] || scene.name;
+      const displayName = menuLabelOverrides[scene.id] || existingDisplayName;
       const nativeLabel = nativeLabels.get(scene.id);
       if (nativeLabel) nativeLabel.textContent = displayName;
       button.dataset.sceneId = scene.id;
       button.disabled = !target?.scene;
-      button.querySelector('.tour-menu-scene-name').textContent = displayName;
-      items.set(scene.id, { row, button, target, searchName: normalizeSearch(displayName) });
+      const sourceName = button.querySelector('.tour-menu-scene-name');
+      sourceName.textContent = displayName;
+      sourceName.hidden = true;
+      const menuLabel = document.createElement('span');
+      menuLabel.className = 'tour-menu-scene-label';
+      menuLabel.textContent = displayName;
+      button.insertBefore(menuLabel, button.querySelector('.tour-menu-chevron'));
+      button.setAttribute('aria-label', displayName);
+      const searchNames = Array.from(new Set([
+        displayName,
+        legacyMenuLabels[scene.id],
+        existingDisplayName,
+        scene.name,
+        sceneDisplayNames[scene.id]
+      ].filter(Boolean).map(normalizeSearch)));
+      items.set(scene.id, { row, button, target, searchNames });
       if (scene.id === '1-01_toancanh') {
         fragment.prepend(row);
       } else {
@@ -117,7 +174,7 @@
       const query = normalizeSearch(search.value);
       let visibleCount = 0;
       for (const item of items.values()) {
-        const matches = item.searchName.includes(query);
+        const matches = item.searchNames.some(searchName => searchName.includes(query));
         item.row.hidden = !matches;
         if (matches) visibleCount += 1;
       }

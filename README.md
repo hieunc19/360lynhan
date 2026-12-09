@@ -9,7 +9,7 @@ Yêu cầu Node.js 24.15 trở lên. Phiên bản này có module SQLite tích h
 1. Sao chép `.env.example` thành `.env`.
 2. Đặt `ADMIN_PASSWORD` thành mật khẩu riêng dài ít nhất 12 ký tự. Không dùng mật khẩu mẫu trong `.env.example`.
 3. Chạy `npm start` rồi mở `http://127.0.0.1:3000`.
-4. Chọn **Quản trị thư viện ảnh** ở menu. Đăng nhập bằng `ADMIN_USERNAME` và `ADMIN_PASSWORD` trong `.env`.
+4. Mở `http://127.0.0.1:3000/admin`. Đăng nhập bằng `ADMIN_USERNAME` và `ADMIN_PASSWORD` trong `.env`.
 
 > Không mở `index.html` trực tiếp bằng `file://`. Trang cần Node server để gọi API và lưu ảnh.
 

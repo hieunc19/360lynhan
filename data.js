@@ -2,7 +2,7 @@ var APP_DATA = {
   "scenes": [
     {
       "id": "0-01_bentrong",
-      "name": "Gian cột gỗ cạnh bảng công đức",
+      "name": "Không gian Đại bái",
       "levels": [
         {
           "tileSize": 256,
@@ -40,7 +40,7 @@ var APP_DATA = {
     },
     {
       "id": "1-01_toancanh",
-      "name": "Toàn cảnh sân gạch",
+      "name": "Toàn cảnh sân đình",
       "levels": [
         {
           "tileSize": 256,
@@ -84,7 +84,7 @@ var APP_DATA = {
     },
     {
       "id": "2-02_bentrong",
-      "name": "Lối hẹp cạnh ban thờ",
+      "name": "Hành lang nội tự",
       "levels": [
         {
           "tileSize": 256,
@@ -122,7 +122,7 @@ var APP_DATA = {
     },
     {
       "id": "3-03_bentrong",
-      "name": "Gian thờ sau cửa gỗ",
+      "name": "Cửa bức bàn vào Hậu cung",
       "levels": [
         {
           "tileSize": 256,
@@ -166,7 +166,7 @@ var APP_DATA = {
     },
     {
       "id": "4-04_san",
-      "name": "Sân trước bậc đá",
+      "name": "Sân trước và thềm đá cổ",
       "levels": [
         {
           "tileSize": 256,
@@ -210,7 +210,7 @@ var APP_DATA = {
     },
     {
       "id": "5-05_san",
-      "name": "Sân bên hàng cau",
+      "name": "Hàng cau và sân vườn",
       "levels": [
         {
           "tileSize": 256,
@@ -254,7 +254,7 @@ var APP_DATA = {
     },
     {
       "id": "6-06_san",
-      "name": "Sân cạnh bể non bộ",
+      "name": "Tiểu cảnh hòn non bộ",
       "levels": [
         {
           "tileSize": 256,
@@ -304,7 +304,7 @@ var APP_DATA = {
     },
     {
       "id": "7-07_san",
-      "name": "Vườn tượng đá",
+      "name": "Khu trưng bày tượng đá",
       "levels": [
         {
           "tileSize": 256,
@@ -348,7 +348,7 @@ var APP_DATA = {
     },
     {
       "id": "8-08_cong",
-      "name": "Lối lát bê tông cạnh sân",
+      "name": "Lối dạo khuôn viên",
       "levels": [
         {
           "tileSize": 256,
@@ -398,7 +398,7 @@ var APP_DATA = {
     },
     {
       "id": "9-09_cong",
-      "name": "Lối dẫn qua cổng hai mái",
+      "name": "Đường dẫn vào Nghi môn",
       "levels": [
         {
           "tileSize": 256,
@@ -442,7 +442,7 @@ var APP_DATA = {
     },
     {
       "id": "10-10_cong",
-      "name": "Cổng hai mái cạnh sân gạch",
+      "name": "Cổng Nghi môn",
       "levels": [
         {
           "tileSize": 256,
@@ -486,7 +486,7 @@ var APP_DATA = {
     },
     {
       "id": "11-11_bentrong",
-      "name": "Gian cạnh trống hoa văn sao",
+      "name": "Khu vực Trống đại",
       "levels": [
         {
           "tileSize": 256,
@@ -530,7 +530,7 @@ var APP_DATA = {
     },
     {
       "id": "12-12_bentrong",
-      "name": "Gian cạnh chiếc chiêng",
+      "name": "Khu vực Chiêng đồng",
       "levels": [
         {
           "tileSize": 256,
@@ -568,7 +568,7 @@ var APP_DATA = {
     },
     {
       "id": "13-13_bentrong",
-      "name": "Ban thờ trên bệ cao",
+      "name": "Ban thờ chính",
       "levels": [
         {
           "tileSize": 256,
@@ -606,7 +606,7 @@ var APP_DATA = {
     },
     {
       "id": "14-14_bentrong",
-      "name": "Ban thờ bên vách gỗ",
+      "name": "Ban thờ tả hữu",
       "levels": [
         {
           "tileSize": 256,
@@ -650,7 +650,7 @@ var APP_DATA = {
     },
     {
       "id": "15-15_bentrong",
-      "name": "Gian thờ có lọng vàng",
+      "name": "Không gian thờ tự và tàn lọng",
       "levels": [
         {
           "tileSize": 256,
@@ -706,7 +706,7 @@ var APP_DATA = {
     },
     {
       "id": "16-16_bentrong",
-      "name": "Ban thờ và đôi bình lam",
+      "name": "Hương án và đôi lục bình",
       "levels": [
         {
           "tileSize": 256,
@@ -762,7 +762,7 @@ var APP_DATA = {
     },
     {
       "id": "17-17_bentrong",
-      "name": "Hiên cột gỗ mở ra sân",
+      "name": "Hàng hiên và cột gỗ lim",
       "levels": [
         {
           "tileSize": 256,

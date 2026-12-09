@@ -269,21 +269,29 @@ function contentType(filePath) {
 }
 
 const staticRootFiles = new Set([
-  'index.html', 'admin.html', 'data.js', 'index.js', 'style.css', 'admin.css', 'admin.js'
+  'index.html', 'data.js', 'index.js', 'style.css', 'admin.css', 'admin.js'
 ]);
-const staticDirectories = new Set(['css', 'js', 'vendor', 'tiles', 'img']);
+const staticDirectories = new Set(['css', 'js', 'vendor', 'tiles', 'img', 'assets']);
 const blockedDirectories = new Set(['.git', '.agents', '.codex', 'node_modules', 'storage', 'server', 'gallery']);
 
 async function serveStatic(request, response, pathname) {
   if (!['GET', 'HEAD'].includes(request.method)) return sendJson(response, 405, { error: 'Phương thức không hỗ trợ.' });
   let decoded;
   try { decoded = decodeURIComponent(pathname); } catch (error) { return sendJson(response, 400, { error: 'Đường dẫn không hợp lệ.' }); }
-  const relative = decoded === '/' ? 'index.html' : decoded.replace(/^\/+/, '');
+  if (decoded === '/admin.html' || decoded === '/admin/') {
+    setSecurityHeaders(response);
+    response.writeHead(308, { Location: '/admin', 'Cache-Control': 'no-cache' });
+    return response.end();
+  }
+  const isAdminRoute = decoded === '/admin';
+  const relative = isAdminRoute ? 'admin.html' : decoded === '/' ? 'index.html' : decoded.replace(/^\/+/, '');
   const parts = relative.split(/[\\/]+/).filter(Boolean);
   if (!parts.length || parts.some((part) => part.startsWith('.')) || blockedDirectories.has(parts[0])) {
     return sendJson(response, 404, { error: 'Không tìm thấy trang.' });
   }
-  if (parts.length === 1 && !staticRootFiles.has(parts[0])) return sendJson(response, 404, { error: 'Không tìm thấy trang.' });
+  if (parts.length === 1 && !staticRootFiles.has(parts[0]) && !(isAdminRoute && parts[0] === 'admin.html')) {
+    return sendJson(response, 404, { error: 'Không tìm thấy trang.' });
+  }
   if (parts.length > 1 && !staticDirectories.has(parts[0])) return sendJson(response, 404, { error: 'Không tìm thấy tài nguyên.' });
   const absolutePath = path.resolve(ROOT, ...parts);
   const relativeToRoot = path.relative(ROOT, absolutePath);

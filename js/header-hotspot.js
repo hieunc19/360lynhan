@@ -23,7 +23,7 @@
   var currentRenderedSceneName = '';
 
   // =========================================================================
-  // 1. TRA CỨU TÊN CẢNH ĐỘNG (ƯU TIÊN APP_DATA -> MENU/DOM -> FALLBACK)
+  // 1. TRA CỨU TÊN CẢNH ĐỘNG (ƯU TIÊN NHÃN THEO ID -> APP_DATA -> MENU/DOM -> FALLBACK)
   // =========================================================================
 
   function getSceneNameFromAppData(sceneId) {
@@ -85,6 +85,10 @@
   }
 
   function resolveSceneName(sceneId, fallbackText) {
+    var displayNames = window.SCENE_DISPLAY_NAMES;
+    var displayName = displayNames && displayNames[sceneId];
+    if (typeof displayName === 'string' && displayName.trim()) return displayName.trim();
+
     var fromData = getSceneNameFromAppData(sceneId);
     if (fromData) return fromData;
 
