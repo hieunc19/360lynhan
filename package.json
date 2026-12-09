@@ -1,0 +1,13 @@
+{
+  "name": "360-ly-nhan-gallery-admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static 360° Lý Nhân site with a protected 2D gallery API",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test"
+  }
+}

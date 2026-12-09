@@ -35,16 +35,28 @@
     var dataScenes = Array.isArray(window.APP_DATA && window.APP_DATA.scenes)
       ? window.APP_DATA.scenes
       : scenes.map(function(scene) { return scene.data; });
+    var dataById = new Map(dataScenes.map(function(data) { return [data.id, data]; }));
+    var menuSceneButtons = Array.prototype.slice.call(
+      document.querySelectorAll('#tour-menu-scene-list .tour-menu-item[data-scene-id]')
+    );
+    var orderedScenes = menuSceneButtons.length
+      ? menuSceneButtons.map(function(button) {
+          var data = dataById.get(button.dataset.sceneId);
+          var label = button.querySelector('.tour-menu-scene-name');
+          return data ? { data: data, name: label ? label.textContent : data.name } : null;
+        }).filter(Boolean)
+      : dataScenes.map(function(data) { return { data: data, name: data.name }; });
     var fragment = document.createDocumentFragment();
 
-    dataScenes.forEach(function(data) {
+    orderedScenes.forEach(function(entry) {
+      var data = entry.data;
       if (!data || !sceneById.has(data.id) || cardById.has(data.id)) return;
 
       var card = document.createElement('button');
       card.className = 'scene-carousel-card';
       card.type = 'button';
       card.dataset.sceneId = data.id;
-      card.setAttribute('aria-label', data.name);
+      card.setAttribute('aria-label', entry.name);
 
       var image = document.createElement('img');
       image.className = 'scene-carousel-image';
@@ -58,7 +70,7 @@
 
       var name = document.createElement('span');
       name.className = 'scene-carousel-name';
-      name.textContent = data.name;
+      name.textContent = entry.name;
 
       card.appendChild(image);
       card.appendChild(name);

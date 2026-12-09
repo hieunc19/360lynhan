@@ -1,0 +1,212 @@
+{
+  "sourceProjection": "equirectangular",
+  "sourceDirectoryNote": "Original JPGs are in the capture export directory documented in README.txt; pass that directory with --source-dir.",
+  "generator": "tools/extract-panorama-previews.py",
+  "output": {
+    "width": 1600,
+    "height": 900,
+    "format": "JPEG",
+    "jpegQuality": 92,
+    "colorSpace": "RGB"
+  },
+  "scenes": [
+    {
+      "sceneId": "0-01_bentrong",
+      "displayName": "Không gian Đại bái",
+      "sourceFile": "temp_uhdr_1795746250117.jpg",
+      "previewFile": "0-01_bentrong.jpg",
+      "yawDegrees": 0,
+      "pitchDegrees": 0,
+      "horizontalFovDegrees": 85,
+      "status": "PASS",
+      "content": "Donation board and the main hall."
+    },
+    {
+      "sceneId": "1-01_toancanh",
+      "displayName": "Toàn cảnh sân đình",
+      "sourceFile": "IMG_20261127_092415_120.jpg",
+      "previewFile": "1-01_toancanh.jpg",
+      "yawDegrees": 0,
+      "pitchDegrees": 0,
+      "horizontalFovDegrees": 90,
+      "status": "PASS",
+      "content": "Wide brick courtyard and the main hall."
+    },
+    {
+      "sceneId": "2-02_bentrong",
+      "displayName": "Hành lang nội tự",
+      "sourceFile": "temp_uhdr_1795746222624.jpg",
+      "previewFile": "2-02_bentrong.jpg",
+      "yawDegrees": 180,
+      "pitchDegrees": 0,
+      "horizontalFovDegrees": 85,
+      "status": "PASS",
+      "content": "Interior passage and view toward the worship space."
+    },
+    {
+      "sceneId": "3-03_bentrong",
+      "displayName": "Cửa bức bàn vào Hậu cung",
+      "sourceFile": "temp_uhdr_1795746224986.jpg",
+      "previewFile": "3-03_bentrong.jpg",
+      "yawDegrees": 90,
+      "pitchDegrees": 0,
+      "horizontalFovDegrees": 85,
+      "status": "PASS",
+      "content": "Traditional panel doors leading into the inner sanctuary."
+    },
+    {
+      "sceneId": "4-04_san",
+      "displayName": "Sân trước và thềm đá cổ",
+      "sourceFile": "temp_uhdr_1795746226798.jpg",
+      "previewFile": "4-04_san.jpg",
+      "yawDegrees": 0,
+      "pitchDegrees": 0,
+      "horizontalFovDegrees": 90,
+      "status": "PASS",
+      "content": "Stone steps and the front courtyard."
+    },
+    {
+      "sceneId": "5-05_san",
+      "displayName": "Hàng cau và sân vườn",
+      "sourceFile": "temp_uhdr_1795746228572.jpg",
+      "previewFile": "5-05_san.jpg",
+      "yawDegrees": 270,
+      "pitchDegrees": 0,
+      "horizontalFovDegrees": 90,
+      "status": "PASS",
+      "content": "Palm trees and landscaped courtyard."
+    },
+    {
+      "sceneId": "6-06_san",
+      "displayName": "Tiểu cảnh hòn non bộ",
+      "sourceFile": "temp_uhdr_1795746229940.jpg",
+      "previewFile": "6-06_san.jpg",
+      "yawDegrees": 225,
+      "pitchDegrees": 0,
+      "horizontalFovDegrees": 80,
+      "status": "PASS",
+      "content": "Rockery and pond with the hall in the background."
+    },
+    {
+      "sceneId": "7-07_san",
+      "displayName": "Khu trưng bày tượng đá",
+      "sourceFile": "temp_uhdr_1795746231512.jpg",
+      "previewFile": "7-07_san.jpg",
+      "yawDegrees": 0,
+      "pitchDegrees": 0,
+      "horizontalFovDegrees": 80,
+      "status": "PASS",
+      "content": "Stone statue and offerings in the garden."
+    },
+    {
+      "sceneId": "8-08_cong",
+      "displayName": "Lối dạo khuôn viên",
+      "sourceFile": "temp_uhdr_1795746233216.jpg",
+      "previewFile": "8-08_cong.jpg",
+      "yawDegrees": 90,
+      "pitchDegrees": 0,
+      "horizontalFovDegrees": 90,
+      "status": "PASS",
+      "content": "Paved garden path beside the courtyard boundary."
+    },
+    {
+      "sceneId": "9-09_cong",
+      "displayName": "Đường dẫn vào Nghi môn",
+      "sourceFile": "temp_uhdr_1795746235000.jpg",
+      "previewFile": "9-09_cong.jpg",
+      "yawDegrees": 180,
+      "pitchDegrees": 0,
+      "horizontalFovDegrees": 90,
+      "status": "PASS",
+      "content": "Approach path framed by the open ceremonial gate."
+    },
+    {
+      "sceneId": "10-10_cong",
+      "displayName": "Cổng Nghi môn",
+      "sourceFile": "temp_uhdr_1795746236836.jpg",
+      "previewFile": "10-10_cong.jpg",
+      "yawDegrees": 0,
+      "pitchDegrees": 0,
+      "horizontalFovDegrees": 90,
+      "status": "PASS",
+      "content": "Front view of the Nghi môn gate."
+    },
+    {
+      "sceneId": "11-11_bentrong",
+      "displayName": "Khu vực Trống đại",
+      "sourceFile": "temp_uhdr_1795746238987.jpg",
+      "previewFile": "11-11_bentrong.jpg",
+      "yawDegrees": 90,
+      "pitchDegrees": 0,
+      "horizontalFovDegrees": 75,
+      "status": "PASS",
+      "content": "Decorated đại drum in the worship space."
+    },
+    {
+      "sceneId": "12-12_bentrong",
+      "displayName": "Khu vực Chiêng đồng",
+      "sourceFile": "temp_uhdr_1795746240770.jpg",
+      "previewFile": "12-12_bentrong.jpg",
+      "yawDegrees": 270,
+      "pitchDegrees": 0,
+      "horizontalFovDegrees": 75,
+      "status": "PASS",
+      "content": "Bronze gong in the worship space."
+    },
+    {
+      "sceneId": "13-13_bentrong",
+      "displayName": "Ban thờ chính",
+      "sourceFile": "temp_uhdr_1795746242528.jpg",
+      "previewFile": "13-13_bentrong.jpg",
+      "yawDegrees": 315,
+      "pitchDegrees": 0,
+      "horizontalFovDegrees": 80,
+      "status": "PASS",
+      "content": "Main altar and its raised wooden base."
+    },
+    {
+      "sceneId": "14-14_bentrong",
+      "displayName": "Ban thờ tả hữu",
+      "sourceFile": "temp_uhdr_1795746244337.jpg",
+      "previewFile": "14-14_bentrong.jpg",
+      "yawDegrees": 0,
+      "pitchDegrees": 0,
+      "horizontalFovDegrees": 80,
+      "status": "PASS",
+      "content": "Side altars, ceremonial objects, and candles."
+    },
+    {
+      "sceneId": "15-15_bentrong",
+      "displayName": "Không gian thờ tự và tàn lọng",
+      "sourceFile": "temp_uhdr_1795746246189.jpg",
+      "previewFile": "15-15_bentrong.jpg",
+      "yawDegrees": 0,
+      "pitchDegrees": 0,
+      "horizontalFovDegrees": 90,
+      "status": "PASS",
+      "content": "Worship space with decorative canopies."
+    },
+    {
+      "sceneId": "16-16_bentrong",
+      "displayName": "Hương án và đôi lục bình",
+      "sourceFile": "temp_uhdr_1795746248127.jpg",
+      "previewFile": "16-16_bentrong.jpg",
+      "yawDegrees": 0,
+      "pitchDegrees": 0,
+      "horizontalFovDegrees": 80,
+      "status": "PASS",
+      "content": "Incense table and the paired blue-and-white vases."
+    },
+    {
+      "sceneId": "17-17_bentrong",
+      "displayName": "Hàng hiên và cột gỗ lim",
+      "sourceFile": "temp_uhdr_1795746252073.jpg",
+      "previewFile": "17-17_bentrong.jpg",
+      "yawDegrees": 180,
+      "pitchDegrees": 0,
+      "horizontalFovDegrees": 90,
+      "status": "PASS",
+      "content": "Wooden veranda columns looking toward the courtyard."
+    }
+  ]
+}

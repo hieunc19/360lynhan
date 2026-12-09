@@ -23,7 +23,7 @@
   var currentRenderedSceneName = '';
 
   // =========================================================================
-  // 1. TRA CỨU TÊN CẢNH ĐỘNG (ƯU TIÊN APP_DATA -> MENU/DOM -> FALLBACK)
+  // 1. TRA CỨU TÊN CẢNH ĐỘNG (ƯU TIÊN NHÃN THEO ID -> APP_DATA -> MENU/DOM -> FALLBACK)
   // =========================================================================
 
   function getSceneNameFromAppData(sceneId) {
@@ -85,6 +85,10 @@
   }
 
   function resolveSceneName(sceneId, fallbackText) {
+    var displayNames = window.SCENE_DISPLAY_NAMES;
+    var displayName = displayNames && displayNames[sceneId];
+    if (typeof displayName === 'string' && displayName.trim()) return displayName.trim();
+
     var fromData = getSceneNameFromAppData(sceneId);
     if (fromData) return fromData;
 
@@ -161,6 +165,15 @@
     return sceneEl;
   }
 
+  function syncHeaderCopyWidth() {
+    if (!headerSceneEl || !headerSceneEl.parentNode) return;
+
+    var width = Math.ceil(headerSceneEl.getBoundingClientRect().width);
+    if (width > 0) {
+      headerSceneEl.parentNode.style.setProperty('--header-scene-line-width', width + 'px');
+    }
+  }
+
   function getCurrentSceneId() {
     var viewer = window.tourViewer;
     var scenes = window.tourScenes;
@@ -198,12 +211,16 @@
     var sceneId = getCurrentSceneId();
     var nextName = resolveSceneName(sceneId, titleBarText);
 
-    if (!nextName || currentRenderedSceneName === nextName) return;
+    if (!nextName || currentRenderedSceneName === nextName) {
+      syncHeaderCopyWidth();
+      return;
+    }
 
     if (!currentRenderedSceneName) {
       currentRenderedSceneName = nextName;
       headerSceneEl.textContent = nextName;
       headerSceneEl.classList.remove('is-changing');
+      syncHeaderCopyWidth();
       return;
     }
 
@@ -216,6 +233,7 @@
     fadeTimerId = window.setTimeout(function () {
       headerSceneEl.textContent = nextName;
       headerSceneEl.classList.remove('is-changing');
+      syncHeaderCopyWidth();
       fadeTimerId = null;
     }, 160);
   }
@@ -495,6 +513,7 @@
     headerSceneEl = ensureHeaderStructure();
     syncAll();
     setupObservers();
+    window.addEventListener('resize', syncHeaderCopyWidth);
     window.addEventListener('load', scheduleSync, { once: true });
   }
 

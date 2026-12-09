@@ -14,185 +14,128 @@
     {
       id: '0-01_bentrong',
       group: groups.interior,
-      script: 'Dưới mái ngói, những cột gỗ lớn chia gian nhà thành từng nhịp. ' +
-        'Tấm bảng nền đen, chữ vàng ghi danh sách công đức, đặt sát vách trên bệ có đường chạm uốn lượn. ' +
-        'Từ khoảng nền gạch bên tấm bảng, có thể nhìn dọc theo hàng cột, nơi ánh sáng từ sân chiếu vào dưới mép mái.',
+      script: 'Ngay bên vách là bảng công đức nền đen với những dòng chữ vàng. Hãy quan sát phần bệ có hoa văn bên dưới, sau đó đưa mắt dọc theo hàng cột gỗ. Các nhịp cột nối tiếp dưới mái ngói, mở ra tầm nhìn về khoảng sân bên ngoài. Từ vị trí này có thể thấy rõ sự liên kết giữa hiên và không gian sân.',
       audioSrc: null,
-      duration: 25
+      duration: 23
     },
     {
       id: '1-01_toancanh',
       group: groups.overview,
-      script: 'Khoảng sân rộng lát gạch đỏ là nơi dễ thấy bố cục của khuôn viên. ' +
-        'Quanh chân cột cờ, những viên gạch đã sẫm màu ở nhiều chỗ. ' +
-        'Mái ngói thấp của dãy nhà gỗ trải ngang một cạnh sân, với đầu mái uốn cong và dãy đèn lồng dưới hiên. ' +
-        'Hai chậu cây lớn đặt cách nhau một khoảng rộng, vừa đủ để nhìn trọn mặt nhà. ' +
-        'Ở những cạnh sân khác, dãy cột sáng màu, hàng tường thấp và cổng mái cong hiện lên giữa các tán cây. ' +
-        'Từ giữa sân, có thể thấy rõ khoảng trống lát gạch nối những lối đi và các nếp nhà quanh nó.',
+      script: 'Chào mừng đến với hành trình tham quan 360 độ tại Lý Nhân. Từ góc nhìn rộng này, khoảng sân gạch đỏ hiện ra ở phía trước, với cột cờ và các dãy nhà bao quanh. Hãy lần lượt quan sát mái ngói, hàng cột, cây xanh và những lối đi ở rìa sân. Các chi tiết ấy giúp hình dung bố cục chung của khuôn viên.',
       audioSrc: null,
-      duration: 46
+      duration: 23
     },
     {
       id: '2-02_bentrong',
       group: groups.interior,
-      script: 'Lối lát gạch men thu hẹp giữa tường sáng màu và hàng cột tròn. ' +
-        'Dọc vách, các pho tượng nhỏ mặc áo đỏ ánh vàng được đặt thành hàng trong hốc vòm. ' +
-        'Những món gốm hoa lam hiện rõ ở tầm mắt. ' +
-        'Theo chiều lối đi, các thanh đỡ mái còn để lộ những hàng ngói bên trên.',
+      script: 'Lối đi phía trong khá hẹp, nằm giữa bức vách sáng màu và hàng cột tròn. Dọc theo vách là những hốc vòm đặt các hình tượng sơn đỏ ánh vàng. Ở tầm mắt còn có những món gốm hoa lam. Hãy nhìn tiếp lên phía trên để nhận ra hàng ngói và các thanh đỡ mái.',
       audioSrc: null,
-      duration: 24
+      duration: 19
     },
     {
       id: '3-03_bentrong',
       group: groups.worship,
-      script: 'Qua dãy cửa gỗ, ban thờ nổi bật trong gian nhà nhờ khung chạm màu vàng và hai dải chữ dọc cạnh cột. ' +
-        'Bình gốm, hoa và các đồ thờ được bày trên mặt ban. ' +
-        'Hai bên có những pho tượng lớn đặt trên bệ riêng. ' +
-        'Nền gạch để thoáng dọc theo dãy cửa, giúp thấy rõ cách các ban được bố trí dưới cùng một mái. ' +
-        'Trên cao, xà gỗ sẫm màu chạy qua từng nhịp cột, giữ dáng mái hiện rõ trong gian thờ.',
+      script: 'Qua dãy cửa gỗ là không gian đặt các ban thờ. Phần khung trang trí đỏ và vàng nằm ở vị trí dễ nhận thấy, phía sau là các ban thờ cùng những pho tượng đặt hai bên. Hãy quan sát từ ngoài vào trong để thấy cách các lớp đồ thờ được bố trí dưới hệ cột và xà gỗ.',
       audioSrc: null,
-      duration: 35
+      duration: 21
     },
     {
       id: '4-04_san',
       group: groups.courtyard,
-      script: 'Những bậc đá chạy dọc chân hiên đánh dấu chỗ chuyển từ sân lên dãy nhà. ' +
-        'Gần bậc thềm, chiếc lư màu xám nằm giữa hai đèn đá, trên cùng đường nhìn với cửa mở vào gian trong. ' +
-        'Dưới mái ngói, đèn lồng đỏ treo thành hàng, còn hai ô tròn nằm trên những mảng tường sáng. ' +
-        'Qua khoảng sân có thể thấy một gốc cây lớn và pho tượng trắng giữa các bồn cây thấp. ' +
-        'Qua khoảng sân rộng, có thể thấy trọn đường ngang của hiên và bậc thềm.',
+      script: 'Điểm chuyển từ sân lên hiên nằm ngay ở dãy bậc đá phía trước. Gần chân thềm là lư đá và đôi đèn đá; phía trên, đèn lồng treo dọc theo mái. Khi xoay góc nhìn sang hai bên, các ô cửa tròn và tán cây lớn sẽ lần lượt hiện ra, giúp nhận biết rõ hơn không gian quanh sân.',
       audioSrc: null,
-      duration: 36
+      duration: 21
     },
     {
       id: '5-05_san',
       group: groups.courtyard,
-      script: 'Ba thân cau vươn qua mép mái, đánh dấu dãy hiên có hàng cột sáng màu. ' +
-        'Dọc theo nền sân lát gạch, có thể thấy các dãy nhà đổi hướng quanh khoảng trống. ' +
-        'Cạnh chân hiên, một kiến trúc nhỏ với các tầng mái cong nổi bật giữa những đường mái dài và các trụ vuông.',
+      script: 'Ba thân cau vươn lên cạnh mái hiên là dấu mốc nổi bật của góc sân này. Từ đây, có thể thấy các dãy nhà đổi hướng quanh khoảng sân gạch. Hãy chú ý công trình nhỏ có nhiều tầng mái cong gần hiên; hình dáng của công trình này khác với những đường mái dài ở các nếp nhà xung quanh.',
       audioSrc: null,
-      duration: 23
+      duration: 21
     },
     {
       id: '6-06_san',
       group: groups.courtyard,
-      script: 'Ngay mép sân là bể nước viền gạch hai màu. ' +
-        'Những khối đá sẫm màu nhô khỏi mặt nước, nằm trong bóng cây cùng các chậu trồng cây thấp. ' +
-        'Nền gạch vòng theo mép bể rồi mở ra khoảng sân rộng. ' +
-        'Từ dưới tán cây vẫn nhìn thấy bậc đá, hàng cột và những chiếc đèn lồng dưới mái hiên.',
+      script: 'Ở mép sân là một bể nước có viền gạch hai màu. Những khối đá sẫm nhô lên khỏi mặt nước, nằm giữa bóng cây và các chậu cây thấp. Hãy quan sát đường gạch chạy men theo thành bể rồi mở ra khoảng sân rộng. Từ góc này vẫn có thể nhìn thấy bậc đá và hàng cột dưới mái hiên.',
       audioSrc: null,
-      duration: 24
+      duration: 21
     },
     {
       id: '7-07_san',
       group: groups.courtyard,
-      script: 'Giữa tán lá, pho tượng màu trắng đặt trên bệ cao, cạnh hoa và những đĩa quả. ' +
-        'Ở tầm thấp hơn có lư hương chạm nổi và các đèn đá dáng mái nhỏ. ' +
-        'Lối gạch thu hẹp giữa các chậu cây, tạo một khoảng yên dưới bóng lá, cách mặt sân rộng chỉ một đoạn ngắn.',
+      script: 'Khoảng vườn nhỏ nằm dưới tán cây, với một pho tượng màu sáng đặt trên bệ. Phía trước có hoa và đĩa quả; gần lối đi là lư đá cùng những chiếc đèn đá dáng mái. Hãy nhìn theo lối gạch hẹp giữa các chậu cây để thấy khu vực này tách khỏi khoảng sân rộng bên ngoài.',
       audioSrc: null,
-      duration: 22
+      duration: 20
     },
     {
       id: '8-08_cong',
       group: groups.approach,
-      script: 'Đường bê tông xám gặp nền gạch đỏ tại mép sân. ' +
-        'Chiếc ghế đá cạnh trụ vuông là một dấu mốc ngay chỗ đổi nền. ' +
-        'Từ đây, lối bê tông chạy dọc theo hai thành thấp với cây xanh mọc sát mép. ' +
-        'Qua các thành thấp có thể thấy bồn trồng cây và một khoảng mặt nước.',
+      script: 'Tại vị trí này, nền gạch đỏ gặp lối bê tông màu xám. Chiếc ghế đá cạnh trụ vuông là dấu mốc dễ nhận ra ngay bên đường. Hãy nhìn dọc theo hai thành thấp và hàng cây chạy sát mép lối. Con đường tiếp tục hướng về phía cổng ở xa, tạo thành trục dẫn ra ngoài.',
       audioSrc: null,
-      duration: 23
+      duration: 20
     },
     {
       id: '9-09_cong',
       group: groups.approach,
-      script: 'Lối bê tông có hai thành thấp dẫn tới một vòm cổng. ' +
-        'Hai tầng mái nằm trên vòm, với những đầu mái vươn cong và các mảng trang trí dưới đường nóc. ' +
-        'Thân cổng có các dải chữ chạy dọc, còn hai cánh cửa mở sát hai phía của lối đi. ' +
-        'Dọc thành lối, cây mọc xen với những khoảng nhìn ra mặt nước. ' +
-        'Qua vòm cổng, nền đường tiếp tục dưới bóng những tán cây.',
+      script: 'Phía trước là vòm cổng nằm ở cuối lối bê tông. Phần mái gồm hai tầng xếp chồng, các đầu mái cong vươn ra hai bên. Bên dưới là thân cổng và hai cánh cửa mở sát mép lối đi. Hãy quan sát theo chiều từ mặt đường lên đỉnh mái, rồi nhìn xuyên qua vòm cổng về phía hàng cây.',
       audioSrc: null,
-      duration: 32
+      duration: 21
     },
     {
       id: '10-10_cong',
       group: groups.approach,
-      script: 'Trên mặt tường sáng hai bên vòm cổng có hai chữ lớn màu sẫm. ' +
-        'Các chậu trắng đặt ở chân tường, gần hai cánh cửa đang mở. ' +
-        'Dọc bờ rào sắt, nền bê tông chạy sát mép gạch. ' +
-        'Khoảng sân rộng và dãy cột sáng màu hiện rõ từ lối này.',
+      script: 'Đây là mặt cổng nhìn từ phía sân gạch. Hai mảng chữ lớn nằm hai bên vòm, phía dưới có các chậu cây màu sáng đặt gần cánh cửa. Dọc một bên là hàng rào sắt, bên còn lại mở ra khoảng sân và dãy cột sáng màu. Góc nhìn này cho thấy rõ mối liên hệ giữa cổng và sân phía trong.',
       audioSrc: null,
-      duration: 22
+      duration: 21
     },
     {
       id: '11-11_bentrong',
       group: groups.interior,
-      script: 'Mặt trống cạnh cột có hình ngôi sao ở giữa và một vòng họa tiết tam giác quanh viền. ' +
-        'Ánh sáng qua cửa đang mở làm rõ những nét ấy. ' +
-        'Trong gian, một khung gỗ đỏ đặt trên giá, với các đầu rồng chạm màu vàng. ' +
-        'Các chi tiết sáng màu nổi bật dưới hàng xà gỗ mộc.',
+      script: 'Trong gian nhà, chiếc trống đặt cạnh cột gỗ là vật mốc dễ nhận thấy. Trên mặt trống có hình ngôi sao ở giữa, bao quanh là một vòng họa tiết tam giác. Ở gần đó là khung gỗ sơn đỏ với chi tiết trang trí màu vàng. Hãy quan sát cả những vật dụng này lẫn hệ xà gỗ phía trên.',
       audioSrc: null,
-      duration: 24
+      duration: 21
     },
     {
       id: '12-12_bentrong',
       group: groups.interior,
-      script: 'Chiếc chiêng treo sát cột gỗ, có núm tròn nhô lên giữa lòng. ' +
-        'Từ cột này, một lối hẹp chạy men theo các tấm cửa gỗ sẫm. ' +
-        'Ở khoảng trống bên ô cửa có song sắt, nền gạch và bệ vuông dưới chân cột hiện rõ. ' +
-        'Trên cao, các đầu xà chạm nổi gặp nhau dưới mái ngói.',
+      script: 'Chiếc chiêng màu sẫm treo sát cột gỗ, với núm tròn nhô lên ở chính giữa. Bên cạnh là lối hẹp chạy dọc theo dãy cửa gỗ tối màu. Hãy nhìn sang ô cửa có song sắt, rồi đưa mắt lên phần đầu xà chạm nổi dưới mái ngói. Những chi tiết này giúp phân biệt góc nhìn với gian có chiếc trống.',
       audioSrc: null,
-      duration: 23
+      duration: 21
     },
     {
       id: '13-13_bentrong',
       group: groups.worship,
-      script: 'Ban thờ đặt trên một bệ cao ốp gạch nâu. ' +
-        'Ba bát hương hiện rõ trên mặt ban, xen giữa các đồ thờ có chi tiết màu vàng. ' +
-        'Khoảng nền gạch quanh bệ chỉ vừa một lối hẹp cạnh cột sơn đỏ. ' +
-        'Ở mép lối, những lớp gỗ chạm màu đỏ và vàng nổi lên trên nền tường sáng.',
+      script: 'Ban thờ ở góc này được đặt trên bệ cao ốp gạch màu nâu. Trên mặt ban có ba bát hương và những đồ thờ điểm màu vàng. Phía trước là lối đi hẹp cạnh cột sơn đỏ. Hãy quan sát thêm mảng gỗ trang trí đỏ vàng ở phía đối diện để thấy rõ cách các chi tiết được bố trí quanh ban thờ.',
       audioSrc: null,
-      duration: 24
+      duration: 22
     },
     {
       id: '14-14_bentrong',
       group: groups.worship,
-      script: 'Sát dãy vách gỗ sẫm là một ban thờ có nhiều đường chạm màu vàng trên nền đỏ. ' +
-        'Giữa mặt ban là bát hương lớn, hai bên đặt chân đèn và các đồ lễ. ' +
-        'Từ khoảng nền gạch giữa ban và vách, có thể thấy phần chân ban chạm nổi và các tấm cửa dày vươn tới xà mái.',
+      script: 'Ở sát vách gỗ sẫm là một ban thờ có nền đỏ và các đường chạm màu vàng. Bát hương lớn nằm gần trung tâm mặt ban, hai bên là chân đèn và đồ lễ. Khi nhìn thấp xuống, phần chân ban có hoa văn nổi cũng hiện ra rõ hơn. Đây là góc nhìn gần, tập trung vào các lớp trang trí của ban thờ.',
       audioSrc: null,
-      duration: 24
+      duration: 22
     },
     {
       id: '15-15_bentrong',
       group: groups.worship,
-      script: 'Hai chiếc lọng vàng đánh dấu lối tới gian thờ. ' +
-        'Từ khoảng nền gạch, tấm chiếu xanh dẫn mắt về chiếc bàn phủ vải vàng, rồi đến các lớp đồ thờ trong khung gỗ đỏ. ' +
-        'Bao quanh gian thờ là những cột gỗ lớn còn để mộc. ' +
-        'Ở chỗ đầu cột gặp xà, các mảng chạm nổi hiện rõ dưới mái ngói. ' +
-        'Từ khoảng đứng giữa hai hàng cột, có thể thấy cả cách bài trí gian thờ lẫn kết cấu của những gian kề bên.',
+      script: 'Từ lối giữa gian, tấm chiếu xanh dẫn tầm nhìn về chiếc bàn phủ vải vàng và phần khung thờ phía trong. Phía trên lối vào là đôi lọng vàng tạo thành điểm nhấn. Hãy quan sát tiếp hai hàng cột gỗ và hệ xà ngang; các chi tiết chạm ở đầu cột làm rõ kết cấu của không gian này.',
       audioSrc: null,
-      duration: 35
+      duration: 21
     },
     {
       id: '16-16_bentrong',
       group: groups.worship,
-      script: 'Đôi bình gốm hoa lam đặt cân xứng cạnh chiếc bàn phủ vải vàng. ' +
-        'Gần mỗi bình có một tượng chim dáng cao, cổ cong. ' +
-        'Ở hai phía của gian, các vật cán dài có đầu chạm màu vàng dựng thẳng trên giá gỗ đỏ. ' +
-        'Từ khoảng chiếu xanh, những chi tiết ấy hiện rõ giữa hàng cột vẽ họa tiết.',
+      script: 'Ở vị trí gần bàn thờ hơn, đôi bình gốm hoa lam được đặt cân xứng hai bên. Gần mỗi bình là một vật trang trí dáng chim. Hai phía còn có những vật dụng dạng cán dài, đầu trang trí màu vàng, đặt trên giá gỗ sơn đỏ. Hãy quan sát cách các hiện vật được sắp xếp quanh trục giữa của gian.',
       audioSrc: null,
-      duration: 24
+      duration: 22
     },
     {
       id: '17-17_bentrong',
       group: groups.interior,
-      script: 'Một khoảng rộng dưới mái ngói mở thẳng ra sân lát gạch. ' +
-        'Hàng cột tròn nằm dọc phần hiên. ' +
-        'Dãy cửa gỗ sẫm tạo thành một vách dài bên trong. ' +
-        'Dưới mái, các thanh xà và những mảng chạm ở đầu cột hiện rõ. ' +
-        'Qua các nhịp cột còn có thể thấy đèn lồng và dãy mái ngói bên kia sân.',
+      script: 'Khoảng hiên dưới mái ngói mở ra sân lát gạch. Hàng cột tròn đặt trên chân đá chạy dọc theo hiên, phía trong là dãy cửa gỗ sẫm màu. Hãy nhìn lên hệ xà và các chi tiết chạm ở đầu cột, rồi nhìn qua những khoảng trống giữa các nhịp cột để thấy sân và mái nhà ở phía đối diện.',
       audioSrc: null,
-      duration: 24
+      duration: 21
     }
   ];
 

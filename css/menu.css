@@ -86,6 +86,10 @@ body.mobile:has(> #sceneList.enabled) > #ui-menu {
   cursor: pointer;
 }
 
+#ui-menu a.tour-menu-item {
+  text-decoration: none;
+}
+
 #ui-menu .tour-menu-toggle,
 #ui-menu .tour-menu-clear {
   display: grid;
