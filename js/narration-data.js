@@ -14,14 +14,14 @@
     {
       id: '0-01_bentrong',
       group: groups.interior,
-      script: 'Ngay bên vách là bảng công đức nền đen với những dòng chữ vàng. Hãy quan sát phần bệ có hoa văn bên dưới, sau đó đưa mắt dọc theo hàng cột gỗ. Các nhịp cột nối tiếp dưới mái ngói, mở ra tầm nhìn về khoảng sân bên ngoài. Từ vị trí này có thể thấy rõ sự liên kết giữa hiên và không gian sân.',
+      script: 'Gian Đại bái là một phần trong cụm di tích có quy mô kiến trúc lớn. Các đồ thờ, hiện vật và chi tiết chạm khắc của di tích mang phong cách nghệ thuật từ thế kỷ XVII đến đầu thế kỷ XIX. Ở góc nhìn này, bảng công đức, hàng cột gỗ và hệ xà mái cho thấy cách không gian trong nhà nối với hiên và sân.',
       audioSrc: null,
       duration: 23
     },
     {
       id: '1-01_toancanh',
       group: groups.overview,
-      script: 'Chào mừng đến với hành trình tham quan 360 độ tại Lý Nhân. Từ góc nhìn rộng này, khoảng sân gạch đỏ hiện ra ở phía trước, với cột cờ và các dãy nhà bao quanh. Hãy lần lượt quan sát mái ngói, hàng cột, cây xanh và những lối đi ở rìa sân. Các chi tiết ấy giúp hình dung bố cục chung của khuôn viên.',
+      script: 'Cụm Đình – Chùa Mạc Thượng được xây dựng năm 1677, vào thời vua Lê Hy Tông, niên hiệu Vĩnh Trị thứ hai. Di tích nằm trong khuôn viên rộng 5.678 mét vuông, có công trình kiến trúc, vườn cây và hồ nước. Từ góc nhìn toàn cảnh, sân gạch, các nếp nhà và cây xanh cho thấy mối liên hệ giữa những thành phần ấy trong cùng khuôn viên.',
       audioSrc: null,
       duration: 23
     },

@@ -2,8 +2,8 @@
   'use strict';
 
   window.SCENE_INTRO_DATA = Object.freeze({
-    '0-01_bentrong': 'Gian nhà được chia thành nhiều nhịp bởi hàng cột gỗ và hệ xà đỡ mái. Sát vách là bảng công đức nền đen, chữ vàng, đặt trên một bệ có hoa văn trang trí. Từ vị trí này, người xem có thể quan sát chiều sâu của hiên, bề mặt nền gạch và ánh sáng đi vào từ phía sân.',
-    '1-01_toancanh': 'Khoảng sân lát gạch đỏ là điểm nhìn bao quát của khuôn viên. Cột cờ nằm gần trung tâm; xung quanh là các dãy nhà có mái ngói, hiên và hàng cột. Cây xanh, bồn cây cùng những lối đi ở rìa sân tạo nên các lớp không gian khác nhau. Từ vị trí này, người xem có thể nhận biết hướng kết nối giữa sân và các công trình.',
+    '0-01_bentrong': 'Cụm Đình – Chùa Mạc Thượng có quy mô kiến trúc lớn, với đồ thờ, hiện vật và các chi tiết chạm khắc mang phong cách nghệ thuật thế kỷ XVII, XVIII và đầu thế kỷ XIX. Trong gian Đại bái, hàng cột gỗ và hệ xà tạo thành các nhịp nhà; bảng công đức nằm sát vách, hướng nhìn mở ra hiên và sân.',
+    '1-01_toancanh': 'Cụm di tích được xây dựng năm 1677, dưới thời vua Lê Hy Tông, niên hiệu Vĩnh Trị thứ hai. Khuôn viên rộng 5.678 m², gồm công trình kiến trúc, vườn cây và hồ nước; khoảng sân cùng các nếp nhà tạo nên một góc nhìn bao quát.',
     '2-02_bentrong': 'Đây là lối đi hẹp nằm giữa vách và hàng cột. Dọc theo vách có những hốc vòm đặt các hình tượng sơn thếp màu đỏ và vàng. Một số đồ gốm trang trí có họa tiết lam trắng xuất hiện ở tầm mắt. Phía trên, kết cấu mái và các hàng ngói có thể quan sát qua khoảng mở của gian nhà.',
     '3-03_bentrong': 'Qua dãy cửa gỗ là một gian thờ có bố cục theo chiều sâu. Khu vực đặt ban thờ nổi bật với khung trang trí màu đỏ và vàng; hai bên có các pho tượng đặt trên bệ riêng. Bình, hoa và những đồ thờ khác được sắp xếp trên mặt ban. Hệ cột cùng xà gỗ tạo thành khung kiến trúc bao quanh không gian này.',
     '4-04_san': 'Khoảng sân này tiếp giáp với bậc đá dẫn lên hiên. Ở gần chân thềm có một lư đá và hai đèn đá đặt hai bên. Dưới mái hiên là các đèn lồng treo thành hàng; trên mặt tường có những ô cửa tròn. Nhìn qua sân, người xem còn thấy cây lớn và các bồn cây ở phía đối diện.',

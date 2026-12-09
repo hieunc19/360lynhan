@@ -12,6 +12,14 @@ const { setTimeout: delay } = require('node:timers/promises');
 const { test } = require('node:test');
 
 const ROOT = path.resolve(__dirname, '..');
+const expectedSeedDescriptions = new Map([
+  ['Toàn cảnh khu di tích', 'Khoảng sân gạch rộng và mặt chính công trình nhìn từ trung tâm sân.'],
+  ['Cổng vào', 'Góc nhìn chính diện cổng Nghi môn và các chi tiết hai bên vòm.'],
+  ['Không gian sân', 'Bể non bộ, mặt nước và cảnh quan cây xanh cạnh sân gạch.'],
+  ['Nét kiến trúc', 'Hàng hiên, cột gỗ và kết cấu mái nhìn từ phía sân.'],
+  ['Không gian bên trong', 'Gian thờ với bàn thờ, đồ thờ và các tàn lọng trang trí.'],
+  ['Góc nhìn sân di tích', 'Bậc đá và khoảng sân phía trước dãy nhà.']
+]);
 
 async function reservePort() {
   const socket = net.createServer();
@@ -58,6 +66,26 @@ async function startServer(port, storageDirectory) {
 
 function imageFilename(imageUrl) {
   return path.basename(new URL(imageUrl, 'http://localhost').pathname);
+}
+
+function jpegDimensions(buffer) {
+  let offset = 2;
+  const startOfFrameMarkers = new Set([0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf]);
+  while (offset + 4 < buffer.length) {
+    while (offset < buffer.length && buffer[offset] !== 0xff) offset += 1;
+    while (offset < buffer.length && buffer[offset] === 0xff) offset += 1;
+    if (offset >= buffer.length) break;
+    const marker = buffer[offset++];
+    if (marker === 0xd9 || marker === 0xda) break;
+    if (offset + 2 > buffer.length) break;
+    const segmentLength = buffer.readUInt16BE(offset);
+    if (segmentLength < 2 || offset + segmentLength > buffer.length) break;
+    if (startOfFrameMarkers.has(marker) && segmentLength >= 7) {
+      return { width: buffer.readUInt16BE(offset + 5), height: buffer.readUInt16BE(offset + 3) };
+    }
+    offset += segmentLength;
+  }
+  return null;
 }
 
 function pngChunk(type, data) {
@@ -137,10 +165,20 @@ test('gallery API protects admin and completes 2D image CRUD', async (t) => {
   const seedImages = await publicSeed.json();
   assert.equal(seedImages.length, 6, 'first startup seeds the existing 2D gallery');
   assert.ok(seedImages.every((image) => image.imageUrl.startsWith('/media/')));
-  const seedMedia = await request(seedImages[0].imageUrl);
-  assert.equal(seedMedia.status, 200);
-  assert.match(seedMedia.headers.get('content-type'), /^image\/jpeg/);
-  assert.deepEqual([...new Uint8Array(await seedMedia.arrayBuffer()).subarray(0, 3)], [0xff, 0xd8, 0xff]);
+  const seededDatabase = new DatabaseSync(path.join(storageDirectory, 'gallery.sqlite'), { readOnly: true });
+  assert.equal(seededDatabase.prepare('SELECT value FROM app_meta WHERE key = ?')
+    .get('gallery_preview_migration_v2').value, 'done');
+  seededDatabase.close();
+  assert.deepEqual(new Set(seedImages.map((image) => image.name)), new Set(expectedSeedDescriptions.keys()));
+  for (const image of seedImages) {
+    assert.equal(image.description, expectedSeedDescriptions.get(image.name));
+    const media = await request(image.imageUrl);
+    assert.equal(media.status, 200);
+    assert.match(media.headers.get('content-type'), /^image\/jpeg/);
+    const bytes = Buffer.from(await media.arrayBuffer());
+    assert.deepEqual([...bytes.subarray(0, 3)], [0xff, 0xd8, 0xff]);
+    assert.deepEqual(jpegDimensions(bytes), { width: 1600, height: 900 });
+  }
 
   const externalLogin = await request('/api/auth/login', {
     method: 'POST',
@@ -337,4 +375,112 @@ test('upgrades a legacy SQLite gallery without changing existing image records',
 
   const publicList = await fetch(`${baseUrl}/api/gallery`);
   assert.deepEqual((await publicList.json()).map((image) => image.id), [legacyImage.id]);
+  const legacyDatabase = new DatabaseSync(path.join(storageDirectory, 'gallery.sqlite'), { readOnly: true });
+  assert.equal(legacyDatabase.prepare('SELECT value FROM app_meta WHERE key = ?')
+    .get('gallery_preview_migration_v2'), undefined, 'incomplete seed data must not be marked migrated');
+  legacyDatabase.close();
+});
+
+test('migrates only the six original gallery records to preview images once', async (t) => {
+  const port = await reservePort();
+  const storageDirectory = await fs.mkdtemp(path.join(os.tmpdir(), 'lynhan-gallery-preview-migration-'));
+  const imageDirectory = path.join(storageDirectory, 'gallery-images');
+  await fs.mkdir(imageDirectory, { recursive: true });
+
+  const seeds = [
+    { name: 'Toàn cảnh khu di tích', description: 'old overview' },
+    { name: 'Cổng vào', description: 'old gate' },
+    { name: 'Không gian sân', description: 'old courtyard' },
+    { name: 'Nét kiến trúc', description: 'old architecture' },
+    { name: 'Không gian bên trong', description: 'old interior' },
+    { name: 'Góc nhìn sân di tích', description: 'old view' }
+  ];
+  const database = new DatabaseSync(path.join(storageDirectory, 'gallery.sqlite'));
+  database.exec(`
+    CREATE TABLE gallery_images (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      description TEXT NOT NULL DEFAULT '',
+      image_file TEXT NOT NULL UNIQUE,
+      is_visible INTEGER NOT NULL DEFAULT 1,
+      kind TEXT NOT NULL DEFAULT 'gallery',
+      initial_view TEXT,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    ) STRICT;
+    CREATE TABLE app_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL) STRICT;
+    INSERT INTO app_meta(key, value) VALUES ('gallery_seed_v1', 'done');
+  `);
+  const insert = database.prepare(`INSERT INTO gallery_images
+    (name, description, image_file, is_visible, kind, initial_view, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)`);
+  const originalRows = [];
+  for (const [index, seed] of seeds.entries()) {
+    const filename = `legacy-${index}.jpg`;
+    const createdAt = `2025-01-0${index + 1}T00:00:00.000Z`;
+    const row = insert.run(seed.name, seed.description, filename, index === 4 ? 0 : 1, 'gallery', null, createdAt, createdAt);
+    originalRows.push({ id: Number(row.lastInsertRowid), ...seed, filename, createdAt, isVisible: index === 4 ? 0 : 1 });
+    await fs.writeFile(path.join(imageDirectory, filename), Buffer.from(`backup-${index}`));
+  }
+  insert.run('Ảnh Admin', 'Giữ nguyên', 'admin-gallery.jpg', 1, 'gallery', null, '2025-02-01T00:00:00.000Z', '2025-02-01T00:00:00.000Z');
+  insert.run('Panorama Admin', 'Không thay đổi', 'admin-panorama.jpg', 1, 'panorama',
+    JSON.stringify({ yaw: 0.4, pitch: 0.1, fov: 1.2 }), '2025-02-02T00:00:00.000Z', '2025-02-02T00:00:00.000Z');
+  database.close();
+
+  const { child, baseUrl, output } = await startServer(port, storageDirectory);
+  t.after(async () => {
+    if (child.exitCode === null) child.kill();
+    if (child.exitCode === null) await Promise.race([
+      new Promise((resolve) => child.once('exit', resolve)),
+      delay(3000)
+    ]);
+    await fs.rm(storageDirectory, { recursive: true, force: true });
+  });
+
+  const publicResponse = await fetch(`${baseUrl}/api/gallery`);
+  assert.equal(publicResponse.status, 200, output());
+  const migratedPublic = await publicResponse.json();
+  assert.equal(migratedPublic.length, 6, 'the hidden seed remains hidden while the visible Admin image remains published');
+  assert.ok(!migratedPublic.some((image) => image.name === 'Không gian bên trong'));
+  assert.ok(migratedPublic.some((image) => image.name === 'Ảnh Admin'));
+  const adminLogin = await fetch(`${baseUrl}/api/auth/login`, {
+    method: 'POST',
+    headers: { Origin: baseUrl, 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ username: 'gallery-test-admin', password: 'test-password-just-for-api' })
+  });
+  assert.equal(adminLogin.status, 200);
+  const cookie = (adminLogin.headers.get('set-cookie') || '').split(';', 1)[0];
+  const adminResponse = await fetch(`${baseUrl}/api/admin/gallery`, {
+    headers: { Cookie: cookie, Accept: 'application/json' }
+  });
+  assert.equal(adminResponse.status, 200);
+  const migratedAdmin = await adminResponse.json();
+  assert.equal(migratedAdmin.length, 8);
+
+  const dbAfterMigration = new DatabaseSync(path.join(storageDirectory, 'gallery.sqlite'), { readOnly: true });
+  const rowsAfterMigration = dbAfterMigration.prepare('SELECT * FROM gallery_images ORDER BY id').all();
+  assert.equal(dbAfterMigration.prepare('SELECT value FROM app_meta WHERE key = ?')
+    .get('gallery_preview_migration_v2').value, 'done');
+  dbAfterMigration.close();
+
+  for (const original of originalRows) {
+    const migrated = rowsAfterMigration.find((row) => row.id === original.id);
+    assert.ok(migrated);
+    assert.equal(migrated.name, original.name);
+    assert.equal(migrated.description, expectedSeedDescriptions.get(original.name));
+    assert.equal(migrated.is_visible, original.isVisible);
+    assert.equal(migrated.kind, 'gallery');
+    assert.equal(migrated.created_at, original.createdAt);
+    assert.notEqual(migrated.image_file, original.filename);
+    assert.match(migrated.image_file, /^[0-9a-f-]{36}\.jpg$/i);
+    assert.equal((await fs.stat(path.join(imageDirectory, original.filename))).isFile(), true,
+      'old media remains available as a backup');
+    const bytes = await fs.readFile(path.join(imageDirectory, migrated.image_file));
+    assert.deepEqual(jpegDimensions(bytes), { width: 1600, height: 900 });
+  }
+
+  assert.equal(rowsAfterMigration.find((row) => row.name === 'Ảnh Admin').image_file, 'admin-gallery.jpg');
+  assert.equal(rowsAfterMigration.find((row) => row.name === 'Panorama Admin').image_file, 'admin-panorama.jpg');
+  assert.deepEqual(rowsAfterMigration.find((row) => row.name === 'Panorama Admin').initial_view,
+    JSON.stringify({ yaw: 0.4, pitch: 0.1, fov: 1.2 }));
 });
