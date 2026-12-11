@@ -15,6 +15,9 @@
   var previousFocus = null;
   var mapZoom = 1;
   var transitionId = 0;
+  var lightboxItems = [];
+  var lightboxIndex = -1;
+  var lightboxReturnFocus = null;
 
   function getTab(tabName) {
     return validTabs.indexOf(tabName) === -1 ? 'intro' : tabName;
@@ -58,10 +61,19 @@
   }
 
   function closeLightbox() {
+    if (!backdrop) return;
     var lightbox = backdrop.querySelector('.popup-lightbox');
     lightbox.hidden = true;
     lightbox.setAttribute('aria-hidden', 'true');
+    lightbox.querySelector('.popup-lightbox-image').classList.remove('is-visible');
     lightbox.querySelector('.popup-lightbox-image').removeAttribute('src');
+    var dialog = backdrop.querySelector('.popup-dialog');
+    dialog.removeAttribute('aria-hidden');
+    dialog.removeAttribute('inert');
+    lightboxIndex = -1;
+    var returnFocus = lightboxReturnFocus;
+    lightboxReturnFocus = null;
+    if (returnFocus && document.contains(returnFocus)) returnFocus.focus();
   }
 
   function closeTourPopup() {
@@ -85,14 +97,43 @@
     }
   }
 
-  function showLightbox(imageSrc, imageAlt) {
+  function updateLightboxImage() {
     var lightbox = backdrop.querySelector('.popup-lightbox');
     var image = lightbox.querySelector('.popup-lightbox-image');
-    image.src = imageSrc;
-    image.alt = imageAlt;
+    var item = lightboxItems[lightboxIndex];
+    image.classList.remove('is-visible');
+    image.src = item.getAttribute('data-image');
+    image.alt = item.querySelector('img').alt;
+    backdrop.querySelector('.popup-lightbox-caption').textContent =
+      item.getAttribute('data-caption') +
+      (item.getAttribute('data-description') ? ' — ' + item.getAttribute('data-description') : '');
+    backdrop.querySelector('.popup-lightbox-counter').textContent =
+      (lightboxIndex + 1) + ' / ' + lightboxItems.length;
+    void image.offsetWidth;
+    image.classList.add('is-visible');
+  }
+
+  function showLightbox(galleryItem) {
+    var lightbox = backdrop.querySelector('.popup-lightbox');
+    var items = backdrop.querySelectorAll('.popup-gallery-item');
+    lightboxItems = Array.prototype.slice.call(items);
+    lightboxIndex = lightboxItems.indexOf(galleryItem);
+    if (lightboxIndex === -1) return;
+
+    lightboxReturnFocus = galleryItem;
     lightbox.hidden = false;
     lightbox.setAttribute('aria-hidden', 'false');
+    var dialog = backdrop.querySelector('.popup-dialog');
+    dialog.setAttribute('aria-hidden', 'true');
+    dialog.setAttribute('inert', '');
+    updateLightboxImage();
     lightbox.querySelector('.popup-lightbox-close').focus();
+  }
+
+  function navigateLightbox(direction) {
+    if (lightboxIndex === -1 || lightboxItems.length === 0) return;
+    lightboxIndex = (lightboxIndex + direction + lightboxItems.length) % lightboxItems.length;
+    updateLightboxImage();
   }
 
   function updateMapZoom(nextZoom) {
@@ -532,19 +573,25 @@
             </section>
           </div>
 
-          <div class="popup-lightbox" hidden aria-hidden="true">
+        </section>
+        <div class="popup-lightbox" role="dialog" aria-modal="true"
+          aria-label="Xem ảnh phóng to" hidden aria-hidden="true">
             <button class="popup-lightbox-close" type="button"
               aria-label="Đóng ảnh">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M6 6l12 12M18 6L6 18"></path>
               </svg>
             </button>
+            <button class="popup-lightbox-nav popup-lightbox-prev" type="button"
+              aria-label="Ảnh trước">‹</button>
             <figure>
               <img class="popup-lightbox-image" alt="">
               <figcaption class="popup-lightbox-caption"></figcaption>
+              <div class="popup-lightbox-counter" aria-live="polite"></div>
             </figure>
-          </div>
-        </section>
+            <button class="popup-lightbox-nav popup-lightbox-next" type="button"
+              aria-label="Ảnh tiếp theo">›</button>
+        </div>
       </div>
     `;
 
@@ -560,14 +607,18 @@
 
       if (target.closest('.popup-launcher')) {
         openTourPopup('intro');
+      } else if (target.closest('.popup-lightbox-close')) {
+        closeLightbox();
+      } else if (target.closest('.popup-lightbox-prev')) {
+        navigateLightbox(-1);
+      } else if (target.closest('.popup-lightbox-next')) {
+        navigateLightbox(1);
+      } else if (!lightbox.hidden && target === lightbox) {
+        closeLightbox();
       } else if (target === backdrop) {
         closeTourPopup();
       } else if (target.closest('.popup-close')) {
         closeTourPopup();
-      } else if (target.closest('.popup-lightbox-close')) {
-        closeLightbox();
-      } else if (!lightbox.hidden && target === lightbox) {
-        closeLightbox();
       } else if (tab) {
         var tabName = tab.getAttribute('data-tab');
         setActiveTab(tabName);
@@ -577,23 +628,28 @@
       } else if (target.closest('.popup-map-reset')) {
         updateMapZoom(1);
       } else if (galleryItem) {
-        var image = galleryItem.querySelector('img');
-        showLightbox(galleryItem.getAttribute('data-image'), image.alt);
-        var caption = galleryItem.getAttribute('data-caption');
-        var description = galleryItem.getAttribute('data-description');
-        backdrop.querySelector('.popup-lightbox-caption').textContent =
-          caption + (description ? ' — ' + description : '');
+        showLightbox(galleryItem);
       }
     });
 
     document.addEventListener('keydown', function(event) {
       if (backdrop.hidden) return;
-      if (event.key === 'Escape') {
-        if (!backdrop.querySelector('.popup-lightbox').hidden) {
+      var lightbox = backdrop.querySelector('.popup-lightbox');
+      if (!lightbox.hidden) {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          event.stopPropagation();
           closeLightbox();
-        } else {
-          closeTourPopup();
+        } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          event.stopPropagation();
+          navigateLightbox(event.key === 'ArrowLeft' ? -1 : 1);
         }
+        return;
+      }
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeTourPopup();
       }
     });
 

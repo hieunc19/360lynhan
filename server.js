@@ -28,6 +28,39 @@ const MAX_JSON_BYTES = 14 * 1024 * 1024;
 const STORAGE_DIR = path.resolve(process.env.GALLERY_STORAGE_DIR || path.join(ROOT, 'storage'));
 const IMAGE_DIR = path.join(STORAGE_DIR, 'gallery-images');
 const DB_FILE = path.join(STORAGE_DIR, 'gallery.sqlite');
+const GALLERY_PREVIEW_MIGRATION = 'gallery_preview_migration_v2';
+const GALLERY_SEEDS = [
+  {
+    previewFile: '1-01_toancanh.jpg',
+    name: 'Toàn cảnh khu di tích',
+    description: 'Khoảng sân gạch rộng và mặt chính công trình nhìn từ trung tâm sân.'
+  },
+  {
+    previewFile: '10-10_cong.jpg',
+    name: 'Cổng vào',
+    description: 'Góc nhìn chính diện cổng Nghi môn và các chi tiết hai bên vòm.'
+  },
+  {
+    previewFile: '6-06_san.jpg',
+    name: 'Không gian sân',
+    description: 'Bể non bộ, mặt nước và cảnh quan cây xanh cạnh sân gạch.'
+  },
+  {
+    previewFile: '17-17_bentrong.jpg',
+    name: 'Nét kiến trúc',
+    description: 'Hàng hiên, cột gỗ và kết cấu mái nhìn từ phía sân.'
+  },
+  {
+    previewFile: '15-15_bentrong.jpg',
+    name: 'Không gian bên trong',
+    description: 'Gian thờ với bàn thờ, đồ thờ và các tàn lọng trang trí.'
+  },
+  {
+    previewFile: '4-04_san.jpg',
+    name: 'Góc nhìn sân di tích',
+    description: 'Bậc đá và khoảng sân phía trước dãy nhà.'
+  }
+];
 
 if (!ADMIN_USERNAME || ADMIN_PASSWORD.length < 12 || ADMIN_PASSWORD === 'change-this-to-a-long-random-password') {
   process.stderr.write('Configure ADMIN_USERNAME and a unique ADMIN_PASSWORD (at least 12 characters) before starting the server.\n');
@@ -75,27 +108,117 @@ const loginAttempts = new Map();
 
 const galleryRepository = new GalleryRepository(db);
 
+function jpegDimensions(image) {
+  if (image.length < 4 || image[0] !== 0xff || image[1] !== 0xd8 ||
+      image.lastIndexOf(Buffer.from([0xff, 0xd9])) === -1) return null;
+  const startOfFrameMarkers = new Set([0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf]);
+  let offset = 2;
+
+  while (offset + 4 <= image.length) {
+    if (image[offset] !== 0xff) {
+      offset += 1;
+      continue;
+    }
+    while (image[offset] === 0xff) offset += 1;
+    const marker = image[offset];
+    offset += 1;
+    if (marker === 0xd9 || marker === 0xda) break;
+    if (offset + 2 > image.length) return null;
+
+    const segmentLength = image.readUInt16BE(offset);
+    if (segmentLength < 2 || offset + segmentLength > image.length) return null;
+    if (startOfFrameMarkers.has(marker)) {
+      if (segmentLength < 7) return null;
+      return {
+        height: image.readUInt16BE(offset + 3),
+        width: image.readUInt16BE(offset + 5)
+      };
+    }
+    offset += segmentLength;
+  }
+  return null;
+}
+
+function readGalleryPreviewAssets() {
+  return GALLERY_SEEDS.map((item) => {
+    const source = path.join(ROOT, 'assets', 'preview', item.previewFile);
+    const image = fs.readFileSync(source);
+    const dimensions = jpegDimensions(image);
+    if (!dimensions || dimensions.width !== 1600 || dimensions.height !== 900) {
+      throw new Error(`Invalid gallery preview dimensions for ${item.previewFile}`);
+    }
+    return { ...item, image };
+  });
+}
+
+function findGallerySeedRows() {
+  const placeholders = GALLERY_SEEDS.map(() => '?').join(', ');
+  return db.prepare(`SELECT id, name, description, image_file, is_visible, kind, created_at, updated_at
+    FROM gallery_images WHERE name IN (${placeholders})`).all(...GALLERY_SEEDS.map((item) => item.name));
+}
+
+function haveExactlyOneGallerySeed(rows) {
+  if (rows.length !== GALLERY_SEEDS.length) return false;
+  const rowsByName = new Map();
+  for (const row of rows) {
+    if (row.kind !== 'gallery') return false;
+    rowsByName.set(row.name, (rowsByName.get(row.name) || 0) + 1);
+  }
+  return GALLERY_SEEDS.every((item) => rowsByName.get(item.name) === 1);
+}
+
+function galleryMigrationComplete() {
+  return Boolean(db.prepare('SELECT value FROM app_meta WHERE key = ?').get(GALLERY_PREVIEW_MIGRATION));
+}
+
+function markGalleryPreviewMigrationComplete() {
+  db.prepare('INSERT OR REPLACE INTO app_meta(key, value) VALUES (?, ?)').run(GALLERY_PREVIEW_MIGRATION, 'done');
+}
+
+function removeCopiedImages(files, operation) {
+  files.forEach((file) => {
+    try {
+      fs.unlinkSync(file);
+    } catch (error) {
+      console.error(`Unable to clean up ${operation} image ${file}:`, error);
+    }
+  });
+}
+
+function writeGalleryImage(target, image, copied) {
+  const descriptor = fs.openSync(target, 'wx');
+  copied.push(target);
+  try {
+    fs.writeFileSync(descriptor, image);
+  } finally {
+    fs.closeSync(descriptor);
+  }
+}
+
 function seedInitialGallery() {
   if (galleryRepository.isSeeded()) return;
 
-  const seeds = [
-    { file: 'toan-canh.jpg', name: 'Toàn cảnh khu di tích', description: 'Toàn cảnh không gian di tích nhìn từ trên cao.' },
-    { file: 'cong-vao.jpg', name: 'Cổng vào', description: 'Lối vào và mái cổng của khu di tích.' },
-    { file: 'khong-gian-san.jpg', name: 'Không gian sân', description: 'Khoảng sân và cảnh quan trong khuôn viên.' },
-    { file: 'net-kien-truc.jpg', name: 'Nét kiến trúc', description: 'Chi tiết cổng và kiến trúc truyền thống.' },
-    { file: 'khong-gian-ben-trong.jpg', name: 'Không gian bên trong', description: 'Không gian bên trong công trình di tích.' },
-    { file: 'goc-nhin-san.jpg', name: 'Góc nhìn sân di tích', description: 'Một góc nhìn từ sân di tích.' }
-  ];
-  const copied = [];
-  db.exec('BEGIN IMMEDIATE');
+  let assets;
   try {
-    for (const item of seeds) {
-      const source = path.join(ROOT, 'gallery', item.file);
-      if (!fs.existsSync(source)) continue;
+    assets = readGalleryPreviewAssets();
+  } catch (error) {
+    console.error('Gallery seed skipped because preview assets are unavailable or invalid:', error);
+    return;
+  }
+
+  if (findGallerySeedRows().length > 0) {
+    console.warn('Gallery seed skipped because records with seed names already exist.');
+    return;
+  }
+
+  const copied = [];
+  try {
+    db.exec('BEGIN IMMEDIATE');
+    if (findGallerySeedRows().length > 0) throw new Error('Gallery seed records appeared before the seed transaction.');
+    for (const item of assets) {
       const targetName = `${crypto.randomUUID()}.jpg`;
       const target = path.join(IMAGE_DIR, targetName);
-      fs.copyFileSync(source, target, fs.constants.COPYFILE_EXCL);
-      copied.push(target);
+      writeGalleryImage(target, item.image, copied);
       const now = new Date().toISOString();
       galleryRepository.create({
         name: item.name,
@@ -107,17 +230,83 @@ function seedInitialGallery() {
       });
     }
     galleryRepository.markSeeded();
+    markGalleryPreviewMigrationComplete();
     db.exec('COMMIT');
   } catch (error) {
-    db.exec('ROLLBACK');
-    for (const file of copied) {
-      try { fs.unlinkSync(file); } catch (cleanupError) { /* keep the original startup error */ }
+    let rolledBack = false;
+    try {
+      db.exec('ROLLBACK');
+      rolledBack = true;
+    } catch (rollbackError) {
+      console.error('Gallery seed rollback failed:', rollbackError);
     }
-    throw error;
+    if (rolledBack) removeCopiedImages(copied, 'seed');
+    console.error('Gallery seed failed; the server will continue without changing partial gallery data:', error);
   }
 }
 
 seedInitialGallery();
+
+function migrateSeedGalleryPreviews() {
+  if (galleryMigrationComplete()) return;
+
+  const rows = findGallerySeedRows();
+  if (!haveExactlyOneGallerySeed(rows)) {
+    console.warn('Gallery preview migration skipped because the six original gallery records are missing or duplicated.');
+    return;
+  }
+
+  let assets;
+  try {
+    assets = readGalleryPreviewAssets();
+  } catch (error) {
+    console.error('Gallery preview migration skipped because preview assets are unavailable or invalid:', error);
+    return;
+  }
+
+  const copied = [];
+  try {
+    db.exec('BEGIN IMMEDIATE');
+    if (galleryMigrationComplete()) {
+      db.exec('COMMIT');
+      return;
+    }
+
+    const currentRows = findGallerySeedRows();
+    if (!haveExactlyOneGallerySeed(currentRows)) {
+      throw new Error('The six original gallery records changed before the migration transaction.');
+    }
+
+    const rowsByName = new Map(currentRows.map((row) => [row.name, row]));
+    const updateImage = db.prepare(`UPDATE gallery_images
+      SET description = ?, image_file = ?, updated_at = ?
+      WHERE id = ? AND name = ? AND kind = 'gallery'`);
+    const now = new Date().toISOString();
+    for (const item of assets) {
+      const targetName = `${crypto.randomUUID()}.jpg`;
+      const target = path.join(IMAGE_DIR, targetName);
+      writeGalleryImage(target, item.image, copied);
+      const row = rowsByName.get(item.name);
+      const result = updateImage.run(item.description, targetName, now, row.id, item.name);
+      if (result.changes !== 1) throw new Error(`Unable to update the original gallery record "${item.name}".`);
+    }
+    markGalleryPreviewMigrationComplete();
+    db.exec('COMMIT');
+    console.info('Gallery preview migration v2 completed for the six original gallery records.');
+  } catch (error) {
+    let rolledBack = false;
+    try {
+      db.exec('ROLLBACK');
+      rolledBack = true;
+    } catch (rollbackError) {
+      console.error('Gallery preview migration rollback failed:', rollbackError);
+    }
+    if (rolledBack) removeCopiedImages(copied, 'migration');
+    console.error('Gallery preview migration failed; the server will continue with the existing gallery data:', error);
+  }
+}
+
+migrateSeedGalleryPreviews();
 
 function setSecurityHeaders(response) {
   response.setHeader('X-Content-Type-Options', 'nosniff');
