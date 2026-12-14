@@ -453,7 +453,7 @@ function contentType(filePath) {
     '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
     '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
     '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp',
-    '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2'
+    '.svg': 'image/svg+xml', '.wav': 'audio/wav', '.ico': 'image/x-icon', '.woff2': 'font/woff2'
   })[extension] || 'application/octet-stream';
 }
 
