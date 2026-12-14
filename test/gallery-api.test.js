@@ -152,6 +152,13 @@ test('gallery API protects admin and completes 2D image CRUD', async (t) => {
   assert.match(await adminPage.text(), /Quản trị thư viện ảnh/);
   assert.equal((await fetch(`${baseUrl}/admin.css`)).status, 200);
   assert.equal((await fetch(`${baseUrl}/admin.js`)).status, 200);
+  const fontResponse = await fetch(`${baseUrl}/fonts/Geist-Variable.woff2`);
+  assert.equal(fontResponse.status, 200);
+  assert.equal(fontResponse.headers.get('content-type'), 'font/woff2');
+  assert.deepEqual(
+    Buffer.from(await fontResponse.arrayBuffer()),
+    await fs.readFile(path.join(ROOT, 'fonts', 'Geist-Variable.woff2'))
+  );
 
   const legacyAdminPage = await fetch(`${baseUrl}/admin.html`, { redirect: 'manual' });
   assert.equal(legacyAdminPage.status, 308);

@@ -460,7 +460,7 @@ function contentType(filePath) {
 const staticRootFiles = new Set([
   'index.html', 'data.js', 'index.js', 'style.css', 'admin.css', 'admin.js'
 ]);
-const staticDirectories = new Set(['css', 'js', 'vendor', 'tiles', 'img', 'assets']);
+const staticDirectories = new Set(['css', 'js', 'vendor', 'tiles', 'img', 'assets', 'fonts']);
 const blockedDirectories = new Set(['.git', '.agents', '.codex', 'node_modules', 'storage', 'server', 'gallery']);
 
 async function serveStatic(request, response, pathname) {
