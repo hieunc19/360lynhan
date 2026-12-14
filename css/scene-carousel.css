@@ -1,5 +1,12 @@
 .scene-carousel {
-  --carousel-bg: rgba(18, 43, 38, 0.94);
+  --carousel-ivory: #f5f1e8;
+  --carousel-gold: #e4be6e;
+  --carousel-gold-soft: #f3d796;
+  --carousel-bg-solid: #110f0d;
+  --carousel-bg: rgba(17, 15, 13, 0.82);
+  --carousel-line: rgba(228, 190, 110, 0.25);
+  --carousel-focus: rgba(243, 215, 150, 0.85);
+
   position: fixed;
   z-index: calc(var(--z-controls, 20) + 1);
   right: max(24px, env(safe-area-inset-right, 0px));
@@ -9,17 +16,24 @@
   width: min(720px, calc(100vw - 48px));
   box-sizing: border-box;
   padding: 14px 36px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  border-radius: 12px;
-  color: #fff;
-  background: var(--carousel-bg);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--carousel-line);
+  border-radius: 16px;
+  color: var(--carousel-ivory);
+  background: var(--carousel-bg-solid);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.44);
   font-family: var(--font-sans, Arial, sans-serif);
+  color-scheme: dark;
   opacity: 1;
   transform: translateY(0);
   transition: opacity 240ms ease, transform 300ms ease, visibility 0s;
+}
+
+@supports (backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px)) {
+  .scene-carousel {
+    background: var(--carousel-bg);
+    -webkit-backdrop-filter: var(--backdrop-blur, blur(12px));
+    backdrop-filter: var(--backdrop-blur, blur(12px));
+  }
 }
 
 .scene-carousel[data-open="false"] {
@@ -77,21 +91,22 @@
   padding: 2px;
   border: 2px solid transparent;
   border-radius: 9px;
-  color: #fff;
+  color: var(--carousel-ivory);
   background: transparent;
   font: inherit;
   cursor: pointer;
   scroll-snap-align: center;
-  transition: border-color 180ms ease, background-color 180ms ease;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
 }
 
 .scene-carousel-card:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(228, 190, 110, 0.14);
 }
 
 .scene-carousel-card.is-active {
-  border-color: #fff;
-  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--carousel-gold);
+  background: rgba(228, 190, 110, 0.18);
+  color: var(--carousel-gold-soft);
 }
 
 .scene-carousel-image {
@@ -99,10 +114,15 @@
   width: 100%;
   height: 62px;
   box-sizing: border-box;
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(228, 190, 110, 0.34);
   border-radius: 6px;
   object-fit: cover;
   pointer-events: none;
+  transition: border-color 180ms ease;
+}
+
+.scene-carousel-card.is-active .scene-carousel-image {
+  border-color: var(--carousel-gold-soft);
 }
 
 .scene-carousel-image[hidden] {
@@ -120,7 +140,7 @@
   display: block;
   width: 100%;
   overflow: hidden;
-  color: #fff;
+  color: inherit;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.25;
@@ -137,10 +157,11 @@
   justify-content: center;
   padding: 0;
   border: 0;
-  color: #fff;
+  color: var(--carousel-ivory);
   background: transparent;
   cursor: pointer;
   touch-action: manipulation;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 .scene-carousel-arrow {
@@ -153,7 +174,8 @@
 
 .scene-carousel-arrow:hover,
 .scene-carousel-close:hover {
-  background: rgba(255, 255, 255, 0.18);
+  color: var(--carousel-gold-soft);
+  background: rgba(228, 190, 110, 0.16);
 }
 
 .scene-carousel-arrow svg {
@@ -192,7 +214,7 @@
 }
 
 .scene-carousel button:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--carousel-focus);
   outline-offset: 2px;
 }
 

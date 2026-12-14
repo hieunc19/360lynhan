@@ -1,4 +1,4 @@
-  /**
+/**
  * ============================================================================
  * MODULE 1: HEADER & HOTSPOT CONTROLLER
  * Phụ trách: NGƯỜI 1 (Nhánh: feature/module-1-header-hotspot)
@@ -21,6 +21,14 @@
   var fadeTimerId = null;
   var pendingSyncRaf = null;
   var currentRenderedSceneName = '';
+
+  // Trạng thái chuyển động làn sóng cho 2 mũi tên trắng (.chevron-back & .chevron-front)
+  var chevronWaveRafId = null;
+  var activeChevronHotspots = new WeakSet();
+  var prefersReducedMotion =
+    typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)')
+      : { matches: false };
 
   // =========================================================================
   // 1. TRA CỨU TÊN CẢNH ĐỘNG (ƯU TIÊN NHÃN THEO ID -> APP_DATA -> MENU/DOM -> FALLBACK)
@@ -61,7 +69,6 @@
   function getSceneNameFromDom(sceneId) {
     if (!sceneId) return '';
 
-    // Thử đọc từ danh sách cảnh của #ui-menu
     var menuItems = document.querySelectorAll('#ui-menu [data-scene-id]');
     for (var i = 0; i < menuItems.length; i++) {
       if (menuItems[i].getAttribute('data-scene-id') === sceneId) {
@@ -71,7 +78,6 @@
       }
     }
 
-    // Thử đọc từ #sceneList mặc định của Marzipano
     var nativeItems = document.querySelectorAll('#sceneList .scene[data-id]');
     for (var j = 0; j < nativeItems.length; j++) {
       if (nativeItems[j].getAttribute('data-id') === sceneId) {
@@ -350,10 +356,160 @@
     return chevronWrapper;
   }
 
+  // Chuyển động làn sóng: 2 mũi tên trắng luôn tiến lên và lướt qua/đuổi nhau liên tục
+  function applyChevronStaticState(backEl, frontEl) {
+    if (backEl) {
+      backEl.style.fill = '#ffffff';
+      backEl.style.transform = 'translateY(0px) scale(1)';
+      backEl.style.opacity = '0.88';
+    }
+    if (frontEl) {
+      frontEl.style.fill = '#ffffff';
+      frontEl.style.transform = 'translateY(-3px) scale(1.03)';
+      frontEl.style.opacity = '1';
+    }
+  }
+
+  function updateChevronWaveFrame(now) {
+    chevronWaveRafId = null;
+
+    if (prefersReducedMotion.matches) {
+      var staticHotspots = document.querySelectorAll('.link-hotspot');
+      for (var s = 0; s < staticHotspots.length; s++) {
+        applyChevronStaticState(
+          staticHotspots[s].querySelector('.chevron-back'),
+          staticHotspots[s].querySelector('.chevron-front')
+        );
+      }
+      return;
+    }
+
+    if (!document.hidden) {
+      var hotspots = document.querySelectorAll('.link-hotspot');
+      var period = 1350; // Chu kỳ sóng (ms)
+
+      for (var i = 0; i < hotspots.length; i++) {
+        var hotspot = hotspots[i];
+        var backEl = hotspot.querySelector('.chevron-back');
+        var frontEl = hotspot.querySelector('.chevron-front');
+        if (!backEl || !frontEl) continue;
+
+        backEl.style.fill = '#ffffff';
+        frontEl.style.fill = '#ffffff';
+
+        if (activeChevronHotspots.has(hotspot)) {
+          backEl.style.transform = 'translateY(-2px) scale(1.02)';
+          backEl.style.opacity = '0.86';
+          frontEl.style.transform = 'translateY(-6px) scale(1.08)';
+          frontEl.style.opacity = '1';
+          continue;
+        }
+
+        // Lệch pha nhẹ giữa các mũi tên để tạo nhịp sóng tự nhiên
+        var rawT = (now + i * 160) % period;
+        if (rawT < 0) rawT += period;
+        var t = rawT / period;
+
+        // Mũi tên trước & mũi tên sau lệch pha để đuổi và đi qua nhau liên tục
+        var frontPhase = t;
+        var backPhase = (t + 0.45) % 1;
+
+        var frontWave = Math.sin(frontPhase * Math.PI);
+        var backWave = Math.sin(backPhase * Math.PI);
+
+        // Trục Y âm = tiến lên trên
+        var frontY = 2.5 - frontPhase * 9.5;
+        var backY = 5.5 - backPhase * 9.5;
+
+        var frontScale = 0.96 + frontWave * 0.08;
+        var backScale = 0.94 + backWave * 0.08;
+
+        var frontOpacity = 0.42 + frontWave * 0.58;
+        var backOpacity = 0.38 + backWave * 0.56;
+
+        backEl.style.transform =
+          'translateY(' + backY.toFixed(2) + 'px) scale(' + backScale.toFixed(3) + ')';
+        backEl.style.opacity = backOpacity.toFixed(2);
+
+        frontEl.style.transform =
+          'translateY(' + frontY.toFixed(2) + 'px) scale(' + frontScale.toFixed(3) + ')';
+        frontEl.style.opacity = frontOpacity.toFixed(2);
+      }
+    }
+
+    chevronWaveRafId = window.requestAnimationFrame(updateChevronWaveFrame);
+  }
+
+  function startChevronWaveAnimation() {
+    if (chevronWaveRafId !== null) return;
+    chevronWaveRafId = window.requestAnimationFrame(updateChevronWaveFrame);
+  }
+
+  function bindChevronWaveInteractions() {
+    document.addEventListener(
+      'pointerenter',
+      function (event) {
+        var hotspot = event.target && event.target.closest
+          ? event.target.closest('.link-hotspot')
+          : null;
+        if (hotspot) activeChevronHotspots.add(hotspot);
+      },
+      true
+    );
+
+    document.addEventListener(
+      'pointerleave',
+      function (event) {
+        var hotspot = event.target && event.target.closest
+          ? event.target.closest('.link-hotspot')
+          : null;
+        if (hotspot) activeChevronHotspots.delete(hotspot);
+      },
+      true
+    );
+
+    document.addEventListener(
+      'focusin',
+      function (event) {
+        var hotspot = event.target && event.target.closest
+          ? event.target.closest('.link-hotspot')
+          : null;
+        if (hotspot) activeChevronHotspots.add(hotspot);
+      },
+      true
+    );
+
+    document.addEventListener(
+      'focusout',
+      function (event) {
+        var hotspot = event.target && event.target.closest
+          ? event.target.closest('.link-hotspot')
+          : null;
+        if (hotspot) activeChevronHotspots.delete(hotspot);
+      },
+      true
+    );
+
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && chevronWaveRafId === null && !prefersReducedMotion.matches) {
+        startChevronWaveAnimation();
+      }
+    });
+
+    if (typeof prefersReducedMotion.addEventListener === 'function') {
+      prefersReducedMotion.addEventListener('change', function () {
+        if (prefersReducedMotion.matches && chevronWaveRafId !== null) {
+          window.cancelAnimationFrame(chevronWaveRafId);
+          chevronWaveRafId = null;
+        }
+        startChevronWaveAnimation();
+      });
+    }
+  }
+
   function enhanceAndSyncHotspot(wrapper) {
     if (!wrapper || !wrapper.classList) return;
 
-    // 1. Đảm bảo có biểu tượng mũi tên kép
     var chevronEl = wrapper.querySelector('.link-hotspot-chevron');
     var rotationRad = parseFloat(wrapper.dataset.hotspotRotation || '0') || 0;
     if (!chevronEl) {
@@ -361,7 +517,6 @@
       wrapper.insertBefore(chevronEl, wrapper.firstChild);
     }
 
-    // 2. Xác định targetId và đồng bộ nhãn tên cảnh đích
     var tooltipEl = wrapper.querySelector('.link-hotspot-tooltip');
     if (!tooltipEl) {
       tooltipEl = document.createElement('div');
@@ -399,7 +554,6 @@
       tooltipEl.setAttribute('title', resolvedName);
     }
 
-    // 3. Hỗ trợ truy cập bàn phím cho nút chuyển cảnh
     if (wrapper.dataset.hotspotBound !== 'true') {
       wrapper.dataset.hotspotBound = 'true';
       wrapper.setAttribute('role', 'button');
@@ -462,7 +616,6 @@
 
     if (typeof window.MutationObserver !== 'function') return;
 
-    // Theo dõi tên cảnh từ Marzipano titleBar
     var titleBarEl = document.querySelector('#titleBar .sceneName');
     if (titleBarEl) {
       new MutationObserver(scheduleSync).observe(titleBarEl, {
@@ -472,7 +625,6 @@
       });
     }
 
-    // Theo dõi menu để đồng bộ nếu menu.js render sau hoặc merge muộn
     var menuEl = document.getElementById('ui-menu');
     if (menuEl) {
       new MutationObserver(scheduleSync).observe(menuEl, {
@@ -489,7 +641,6 @@
       });
     }
 
-    // Theo dõi nhẹ khi DOM hotspot trong #pano được gắn mới (không theo dõi attributes để tránh chạy mỗi khung hình)
     var panoEl = document.getElementById('pano');
     if (panoEl) {
       new MutationObserver(function (mutations) {
@@ -513,6 +664,8 @@
     headerSceneEl = ensureHeaderStructure();
     syncAll();
     setupObservers();
+    bindChevronWaveInteractions();
+    startChevronWaveAnimation();
     window.addEventListener('resize', syncHeaderCopyWidth);
     window.addEventListener('load', scheduleSync, { once: true });
   }

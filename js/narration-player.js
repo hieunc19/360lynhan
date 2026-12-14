@@ -12,7 +12,8 @@
   let mode = null;
   let error = '';
   let message = '';
-  let autoPlay = false;
+  let autoPlay = true;
+  let hasStartedPlayback = false;
   let volume = 1;
   let rate = 1;
   let playback = null;
@@ -79,7 +80,7 @@
     mode = current ? (getAudioSource() ? 'mp3' : 'tts') : null;
     message = '';
     setStatus('ready');
-    if (autoPlay && current && status === 'ready') play();
+    if (autoPlay && current && status === 'ready' && (hasStartedPlayback || window.navigator?.userActivation?.hasBeenActive)) play();
   }
 
   function audioFailed(session, reason) {
@@ -256,6 +257,8 @@
   }
 
   function play() {
+    if (!current) return;
+    hasStartedPlayback = true;
     if (status === 'paused') resume();
     else if (status !== 'playing' && status !== 'loading') replay();
   }

@@ -1,4 +1,3 @@
-/* Module 2 – menu điều hướng tham quan */
 #ui-menu {
   --tour-menu-width: 304px;
   --tour-menu-edge: 16px;
@@ -8,9 +7,24 @@
   --tour-menu-top: calc(var(--tour-menu-gap-top) + env(safe-area-inset-top));
   --tour-menu-bottom: calc(var(--tour-menu-gap-bottom) + env(safe-area-inset-bottom));
   --tour-menu-padding: 16px;
-  --tour-menu-ivory: #f3efe6;
-  --tour-menu-sage: #b5c8bc;
-  --tour-menu-line: var(--border-subtle);
+
+  --tour-menu-ivory: #f5f1e8;
+  --tour-menu-sage: #d0c6b2;
+  --tour-menu-bronze: #e4be6e;
+  --tour-menu-bronze-soft: #f3d796;
+  --tour-menu-fill-active: rgba(228, 190, 110, 0.15);
+  --tour-menu-fill-hover: rgba(228, 190, 110, 0.21);
+  --tour-menu-fill-press: rgba(228, 190, 110, 0.28);
+  --tour-menu-line: rgba(228, 190, 110, 0.25);
+  --tour-menu-focus: rgba(243, 215, 150, 0.85);
+  --tour-menu-panel-solid: #110f0d;
+  --tour-menu-panel-glass: rgba(17, 15, 13, 0.80);
+  --tour-menu-toggle-bg: rgba(21, 18, 15, 0.88);
+  --tour-menu-toggle-hover: rgba(36, 31, 26, 0.95);
+  --tour-menu-search-bg: rgba(8, 7, 6, 0.50);
+  --tour-menu-search-focus: rgba(8, 7, 6, 0.70);
+  --tour-menu-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --tour-menu-text-shadow: 0 1px 3px rgba(0, 0, 0, 0.78);
   --tour-menu-motion: 360ms cubic-bezier(0.22, 1, 0.36, 1);
 
   position: fixed;
@@ -25,7 +39,6 @@
   color-scheme: dark;
 }
 
-/* Leave room for the native scene list if the visitor opens it separately. */
 body.desktop:has(> #sceneList.enabled) > #ui-menu {
   --tour-menu-legacy-space: 220px;
 }
@@ -43,19 +56,20 @@ body.mobile:has(> #sceneList.enabled) > #ui-menu {
   overflow: hidden;
   border: 1px solid var(--tour-menu-line);
   border-radius: 16px;
-  background: #102925;
-  box-shadow: 0 14px 36px rgba(5, 14, 12, 0.3);
+  background: var(--tour-menu-panel-solid);
+  box-shadow: var(--tour-menu-shadow);
+  text-shadow: var(--tour-menu-text-shadow);
   transform: translateX(calc(-100% - var(--tour-menu-left) - var(--tour-menu-legacy-space, 0px)));
   opacity: 0;
   visibility: hidden;
-  transition: transform var(--tour-menu-motion), opacity var(--tour-menu-motion), visibility 0s 360ms;
+  transition: transform var(--tour-menu-motion), opacity 220ms ease, visibility 0s 360ms;
 }
 
-@supports (backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px)) {
+@supports (backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px)) {
   #ui-menu .tour-menu-panel {
-    background: rgba(12, 33, 29, 0.91);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    background: var(--tour-menu-panel-glass);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
   }
 }
 
@@ -65,6 +79,10 @@ body.mobile:has(> #sceneList.enabled) > #ui-menu {
   transform: translateX(0);
   pointer-events: auto;
   transition-delay: 0s;
+}
+
+body.is-viewing-360 #ui-menu[data-open="true"] .tour-menu-panel {
+  opacity: 0.25;
 }
 
 #ui-menu[data-entering] {
@@ -107,16 +125,22 @@ body.mobile:has(> #sceneList.enabled) > #ui-menu {
   pointer-events: auto;
   border: 1px solid var(--tour-menu-line);
   border-radius: var(--radius-lg);
-  background: #173d34;
-  color: var(--accent-gold-hover);
-  box-shadow: 0 5px 16px rgba(5, 14, 12, 0.24);
-  transition: left var(--tour-menu-motion), top var(--tour-menu-motion), background-color var(--transition-fast), border-color var(--transition-fast);
+  background: var(--tour-menu-toggle-bg);
+  color: var(--tour-menu-bronze-soft);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: left var(--tour-menu-motion), top var(--tour-menu-motion), background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 }
 
 #ui-menu[data-open="true"] .tour-menu-toggle {
   top: 17px;
   left: calc(100% - 44px - var(--tour-menu-padding));
+  background: transparent;
+  border-color: transparent;
   box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 #ui-menu .tour-menu-toggle svg,
@@ -144,7 +168,7 @@ body.mobile:has(> #sceneList.enabled) > #ui-menu {
   min-height: 80px;
   padding: 14px calc(var(--tour-menu-padding) + 50px) 14px var(--tour-menu-padding);
   border-bottom: 1px solid var(--tour-menu-line);
-  background: linear-gradient(115deg, rgba(62, 100, 77, 0.25), transparent 80%);
+  background: linear-gradient(115deg, rgba(228, 190, 110, 0.11), transparent 78%);
 }
 
 #ui-menu .tour-menu-ornament {
@@ -154,15 +178,15 @@ body.mobile:has(> #sceneList.enabled) > #ui-menu {
   height: 40px;
   border: 1px solid var(--tour-menu-line);
   border-radius: var(--radius-sm);
-  color: var(--accent-gold-hover);
-  background: var(--accent-gold-soft);
+  color: var(--tour-menu-bronze-soft);
+  background: var(--tour-menu-fill-active);
 }
 
 #ui-menu .tour-menu-brand-name {
-  color: var(--text-primary);
-  font-size: 22px;
+  color: var(--tour-menu-ivory);
+  font-size: 21px;
   font-weight: 650;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   line-height: 1.2;
 }
 
@@ -193,10 +217,10 @@ body.mobile:has(> #sceneList.enabled) > #ui-menu {
 }
 
 #ui-menu .tour-menu-heading {
-  color: var(--accent-gold-hover);
+  color: var(--tour-menu-bronze);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.11em;
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -207,15 +231,15 @@ body.mobile:has(> #sceneList.enabled) > #ui-menu {
   flex: none;
   align-items: center;
   min-height: 46px;
-  border: 1px solid var(--border-glass);
+  border: 1px solid var(--tour-menu-line);
   border-radius: var(--radius-md);
-  background: rgba(3, 16, 13, 0.4);
+  background: var(--tour-menu-search-bg);
   transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 #ui-menu .tour-menu-search:focus-within {
-  border-color: var(--border-focus);
-  background: rgba(3, 16, 13, 0.58);
+  border-color: var(--tour-menu-focus);
+  background: var(--tour-menu-search-focus);
 }
 
 #ui-menu .tour-menu-search > svg {
@@ -243,13 +267,13 @@ body.mobile:has(> #sceneList.enabled) > #ui-menu {
   background: transparent;
   color: inherit;
   font: inherit;
-  font-size: 16px;
+  font-size: 15px;
   user-select: text;
 }
 
 #ui-menu #tour-menu-query::placeholder {
   color: var(--tour-menu-sage);
-  opacity: 1;
+  opacity: 0.8;
 }
 
 #ui-menu #tour-menu-query::-webkit-search-cancel-button {
@@ -305,7 +329,7 @@ body.mobile:has(> #sceneList.enabled) > #ui-menu {
 #ui-menu .tour-menu-content,
 #ui-menu .tour-menu-list {
   scrollbar-width: thin;
-  scrollbar-color: rgba(200, 169, 110, 0.58) transparent;
+  scrollbar-color: rgba(228, 190, 110, 0.45) transparent;
 }
 
 #ui-menu .tour-menu-list > li + li,
@@ -352,7 +376,7 @@ body.mobile:has(> #sceneList.enabled) > #ui-menu {
 }
 
 #ui-menu .tour-menu-actions .tour-menu-item-icon {
-  color: var(--accent-gold-hover);
+  color: var(--tour-menu-bronze);
 }
 
 #ui-menu .tour-menu-item .tour-menu-chevron {
@@ -362,9 +386,9 @@ body.mobile:has(> #sceneList.enabled) > #ui-menu {
 
 #ui-menu .tour-menu-item[aria-current="location"] {
   border-color: var(--tour-menu-line);
-  background: var(--accent-gold-soft);
-  color: var(--text-primary);
-  font-weight: 650;
+  background: var(--tour-menu-fill-active);
+  color: var(--tour-menu-ivory);
+  font-weight: 600;
 }
 
 #ui-menu .tour-menu-item[aria-current="location"]::before {
@@ -372,26 +396,26 @@ body.mobile:has(> #sceneList.enabled) > #ui-menu {
   top: 9px;
   bottom: 9px;
   left: 0;
-  width: 2px;
+  width: 2.5px;
   border-radius: var(--radius-full);
-  background: var(--accent-gold);
+  background: var(--tour-menu-bronze-soft);
   content: "";
 }
 
 #ui-menu .tour-menu-item[aria-current="location"] svg,
 #ui-menu .tour-menu-item:focus-visible svg {
-  color: var(--accent-gold-hover);
+  color: var(--tour-menu-bronze-soft);
 }
 
 #ui-menu .tour-menu-item:disabled {
-  opacity: 0.66;
+  opacity: 0.6;
   cursor: default;
 }
 
 #ui-menu .tour-menu-toggle:focus-visible,
 #ui-menu .tour-menu-clear:focus-visible,
 #ui-menu .tour-menu-item:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--tour-menu-focus);
   outline-offset: -3px;
 }
 
@@ -400,15 +424,19 @@ body.mobile:has(> #sceneList.enabled) > #ui-menu {
   #ui-menu .tour-menu-clear:hover,
   #ui-menu .tour-menu-item:hover:not(:disabled) {
     border-color: var(--tour-menu-line);
-    background-color: rgba(200, 169, 110, 0.21);
+    background-color: var(--tour-menu-fill-hover);
   }
 
   #ui-menu .tour-menu-toggle:hover {
-    background-color: #285146;
+    background-color: var(--tour-menu-toggle-hover);
+  }
+
+  #ui-menu[data-open="true"] .tour-menu-toggle:hover {
+    background-color: var(--tour-menu-fill-hover);
   }
 
   #ui-menu .tour-menu-item:hover:not(:disabled) svg {
-    color: var(--accent-gold-hover);
+    color: var(--tour-menu-bronze-soft);
   }
 
   #ui-menu .tour-menu-item:hover:not(:disabled) .tour-menu-chevron {
@@ -419,7 +447,7 @@ body.mobile:has(> #sceneList.enabled) > #ui-menu {
 #ui-menu .tour-menu-toggle:active,
 #ui-menu .tour-menu-clear:active,
 #ui-menu .tour-menu-item:active:not(:disabled) {
-  background-color: rgba(200, 169, 110, 0.26);
+  background-color: var(--tour-menu-fill-press);
 }
 
 @media (max-width: 900px) {

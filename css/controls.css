@@ -1,5 +1,17 @@
-/* MODULE 4: thanh công cụ điều khiển tour */
 #ui-controls {
+  --ctrl-ivory: #f5f1e8;
+  --ctrl-muted: #d0c6b2;
+  --ctrl-bronze: #e4be6e;
+  --ctrl-bronze-soft: #f3d796;
+  --ctrl-bronze-ink: #14110e;
+  --ctrl-line: rgba(228, 190, 110, 0.25);
+  --ctrl-focus: rgba(243, 215, 150, 0.85);
+  --ctrl-bg: rgba(17, 15, 13, 0.80);
+  --ctrl-bg-elevated: rgba(34, 30, 25, 0.92);
+  --ctrl-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+  --ctrl-text-shadow: 0 1px 3px rgba(0, 0, 0, 0.78);
+  --ctrl-active-glow: 0 0 18px rgba(228, 190, 110, 0.20);
+
   position: fixed;
   right: 24px;
   bottom: 24px;
@@ -24,11 +36,11 @@
   align-items: center;
   justify-content: center;
   padding: 0;
-  border: 1px solid var(--border-glass, rgba(255, 255, 255, 0.1));
+  border: 1px solid var(--ctrl-line);
   border-radius: var(--radius-full, 9999px);
-  color: var(--text-primary, #f8fafc);
-  background: var(--bg-overlay, rgba(18, 22, 28, 0.78));
-  box-shadow: var(--shadow-elevation, 0 8px 32px rgba(0, 0, 0, 0.45));
+  color: var(--ctrl-ivory);
+  background: var(--ctrl-bg);
+  box-shadow: var(--ctrl-shadow);
   -webkit-backdrop-filter: var(--backdrop-blur, blur(12px));
   backdrop-filter: var(--backdrop-blur, blur(12px));
   cursor: pointer;
@@ -46,7 +58,7 @@
   height: 21px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.6;
+  stroke-width: 1.65;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -64,14 +76,16 @@
 }
 
 #ui-controls .control-button:hover,
-#ui-controls .control-button.is-active {
-  color: var(--accent-gold-hover, #d4b982);
-  border-color: var(--border-subtle, rgba(200, 169, 110, 0.25));
-  background: var(--bg-surface-elevated, rgba(30, 37, 47, 0.92));
+#ui-controls .control-button.is-active,
+#ui-controls .control-button[aria-pressed="true"] {
+  color: var(--ctrl-bronze-soft);
+  border-color: rgba(243, 215, 150, 0.45);
+  background: var(--ctrl-bg-elevated);
 }
 
-#ui-controls .control-button.is-active {
-  box-shadow: var(--shadow-gold-subtle, 0 0 16px rgba(200, 169, 110, 0.2));
+#ui-controls .control-button.is-active,
+#ui-controls .control-button[aria-pressed="true"] {
+  box-shadow: var(--ctrl-active-glow);
 }
 
 #ui-controls .control-button:active {
@@ -79,14 +93,14 @@
 }
 
 #ui-controls .control-button:focus-visible {
-  outline: 2px solid var(--border-focus, #c8a96e);
+  outline: 2px solid var(--ctrl-focus);
   outline-offset: 3px;
 }
 
 #ui-controls .control-button:disabled {
-  color: var(--text-muted, #94a3b8);
+  color: var(--ctrl-muted);
   cursor: not-allowed;
-  opacity: 0.62;
+  opacity: 0.52;
 }
 
 #ui-controls .control-button::after {
@@ -97,11 +111,14 @@
   left: 50%;
   max-width: min(240px, calc(100vw - 24px));
   padding: 7px 10px;
-  border: 1px solid var(--border-glass, rgba(255, 255, 255, 0.1));
+  border: 1px solid var(--ctrl-line);
   border-radius: var(--radius-sm, 8px);
-  color: var(--text-primary, #f8fafc);
-  background: var(--bg-overlay, rgba(18, 22, 28, 0.78));
-  box-shadow: var(--shadow-elevation, 0 8px 32px rgba(0, 0, 0, 0.45));
+  color: var(--ctrl-ivory);
+  background: rgba(17, 15, 13, 0.90);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--ctrl-shadow);
+  text-shadow: var(--ctrl-text-shadow);
   content: attr(data-tooltip);
   font-size: 12px;
   font-weight: 400;
@@ -138,11 +155,14 @@
   bottom: calc(100% + 12px);
   max-width: min(300px, calc(100vw - 24px));
   padding: 8px 11px;
-  border: 1px solid var(--border-glass, rgba(255, 255, 255, 0.1));
+  border: 1px solid var(--ctrl-line);
   border-radius: var(--radius-sm, 8px);
-  color: var(--text-secondary, #cbd5e1);
-  background: var(--bg-overlay, rgba(18, 22, 28, 0.78));
-  box-shadow: var(--shadow-elevation, 0 8px 32px rgba(0, 0, 0, 0.45));
+  color: var(--ctrl-muted);
+  background: rgba(17, 15, 13, 0.88);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--ctrl-shadow);
+  text-shadow: var(--ctrl-text-shadow);
   font-size: 12px;
   line-height: 1.4;
   opacity: 0;
@@ -165,9 +185,9 @@
   width: 42px;
   height: 42px;
   flex-basis: 42px;
+  opacity: 0.85;
 }
 
-/* Ẩn các nút mặc định của tour; thanh công cụ này thay thế phần điều khiển đó. */
 #autorotateToggle,
 #fullscreenToggle,
 #sceneListToggle,
@@ -175,7 +195,6 @@
   display: none !important;
 }
 
-/* Chế độ xem toàn cảnh giữ lại duy nhất nút hiện giao diện trong #ui-controls. */
 body.controls-ui-hidden #ui-header,
 body.controls-ui-hidden #ui-menu,
 body.controls-ui-hidden #ui-popup,
@@ -195,38 +214,41 @@ body.popup-open #ui-controls {
   display: none;
 }
 
-/* Thẻ thuyết minh nằm phía trên thanh công cụ và nút thông tin di tích. */
 #ui-controls .narration-panel {
-  --narration-bg: #102b23;
-  --narration-surface: #18382d;
-  --narration-text: #f2f1e9;
-  --narration-muted: #b8cbc0;
+  --narration-bg: rgba(17, 15, 13, 0.82);
+  --narration-surface: rgba(34, 30, 25, 0.84);
+  --narration-text: #f5f1e8;
+  --narration-muted: #d0c6b2;
+
   position: absolute;
   right: 0;
   bottom: calc(100% + 12px);
-  width: min(360px, calc(100vw - 48px));
-  max-height: min(590px, calc(100vh - 208px));
-  max-height: min(590px, calc(100dvh - 208px));
+  width: min(352px, calc(100vw - 48px));
+  max-height: min(500px, calc(100vh - 208px));
+  max-height: min(500px, calc(100dvh - 208px));
   box-sizing: border-box;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-color: var(--accent-gold) var(--narration-bg);
+  scrollbar-color: rgba(228, 190, 110, 0.45) transparent;
   scrollbar-width: thin;
-  padding: 16px;
+  padding: 14px 16px;
   color: var(--narration-text);
   color-scheme: dark;
   background: var(--narration-bg);
-  border: 1px solid var(--border-subtle);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--ctrl-line);
   border-radius: 16px;
-  box-shadow: var(--shadow-elevation);
+  box-shadow: var(--ctrl-shadow);
+  text-shadow: var(--ctrl-text-shadow);
   pointer-events: auto;
   font-size: 0.875rem;
-  line-height: 1.5;
-  animation: narration-enter var(--transition-fast) both;
+  line-height: 1.45;
+  animation: narration-enter var(--transition-fast, 0.18s ease) both;
 }
 
 @keyframes narration-enter {
-  from { opacity: 0; transform: translateY(5px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -239,16 +261,19 @@ body.popup-open #ui-controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 10px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--border-subtle);
-  color: var(--accent-gold-hover);
+  gap: 10px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--ctrl-line);
+  color: var(--ctrl-bronze);
 }
 
 #ui-controls .narration-header h2 {
-  font-size: 0.9375rem;
-  font-weight: 650;
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 #ui-controls .narration-panel button {
@@ -256,30 +281,35 @@ body.popup-open #ui-controls {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 44px;
-  padding: 0 7px;
-  border: 1px solid var(--border-glass);
-  border-radius: var(--radius-sm);
+  min-height: 38px;
+  padding: 0 9px;
+  border: 1px solid var(--ctrl-line);
+  border-radius: var(--radius-sm, 8px);
   color: var(--narration-text);
   background: var(--narration-surface);
   font: inherit;
   line-height: 1.2;
   cursor: pointer;
+  transition: border-color var(--transition-fast, 0.18s ease),
+    background-color var(--transition-fast, 0.18s ease),
+    color var(--transition-fast, 0.18s ease);
 }
 
 #ui-controls .narration-panel button:not(:disabled):hover {
-  border-color: var(--accent-gold);
+  border-color: var(--ctrl-bronze-soft);
+  background: rgba(228, 190, 110, 0.18);
 }
 
 #ui-controls .narration-panel button:disabled {
-  opacity: 0.6;
+  opacity: 0.52;
   cursor: default;
 }
 
 #ui-controls .narration-panel .narration-close {
-  flex: 0 0 44px;
-  margin: -6px -6px -4px 0;
-  color: var(--accent-gold-hover);
+  flex: 0 0 36px;
+  min-height: 36px;
+  margin: -4px -4px -2px 0;
+  color: var(--ctrl-bronze-soft);
   border-color: transparent;
   background: transparent;
 }
@@ -296,10 +326,12 @@ body.popup-open #ui-controls {
 }
 
 #ui-controls .narration-title {
+  margin: 0;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  font-size: clamp(1.2rem, 2.5vw, 1.38rem);
   font-weight: 400;
   line-height: 1.2;
+  color: var(--ctrl-ivory);
 }
 
 #ui-controls .narration-group,
@@ -310,28 +342,36 @@ body.popup-open #ui-controls {
 }
 
 #ui-controls .narration-group {
-  margin-top: 4px;
+  margin-top: 3px;
 }
 
 #ui-controls .narration-transport {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: 6px;
-  margin-top: 14px;
+  margin-top: 10px;
 }
 
 #ui-controls .narration-panel .narration-play {
-  color: var(--narration-bg);
-  background: var(--accent-gold-hover);
-  border-color: var(--accent-gold-hover);
+  color: var(--ctrl-bronze-ink);
+  background: var(--ctrl-bronze);
+  border-color: var(--ctrl-bronze);
+  text-shadow: none;
   font-weight: 650;
+}
+
+#ui-controls .narration-panel .narration-play:not(:disabled):hover {
+  color: var(--ctrl-bronze-ink);
+  background: var(--ctrl-bronze-soft);
+  border-color: var(--ctrl-bronze-soft);
 }
 
 #ui-controls .narration-timeline {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  margin-top: 8px;
 }
 
 #ui-controls .narration-time {
@@ -339,53 +379,53 @@ body.popup-open #ui-controls {
 }
 
 #ui-controls .narration-estimate {
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
 #ui-controls .narration-notice {
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 #ui-controls .narration-status {
-  color: var(--accent-gold-hover);
+  color: var(--ctrl-bronze);
   font-size: 0.8125rem;
 }
 
 #ui-controls .narration-status[data-state="error"] {
-  color: #ffc6aa;
+  color: #f0b89e;
 }
 
 #ui-controls .narration-message {
-  margin-top: 3px;
+  margin-top: 2px;
 }
 
 #ui-controls .narration-settings {
   display: grid;
-  grid-template-columns: minmax(82px, auto) minmax(0, 1fr);
+  grid-template-columns: minmax(76px, auto) minmax(0, 1fr);
   align-items: center;
-  gap: 4px 12px;
-  margin-top: 12px;
+  gap: 4px 10px;
+  margin-top: 10px;
   padding-top: 8px;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--ctrl-line);
 }
 
 #ui-controls .narration-panel input {
-  accent-color: var(--accent-gold-hover);
+  accent-color: var(--ctrl-bronze);
   cursor: pointer;
 }
 
 #ui-controls .narration-panel input[type="range"] {
   width: 100%;
-  min-height: 32px;
+  min-height: 26px;
   margin: 0;
 }
 
 #ui-controls .narration-settings select {
   justify-self: start;
-  min-height: 36px;
+  min-height: 34px;
   padding: 0 8px;
-  border: 1px solid var(--border-glass);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--ctrl-line);
+  border-radius: var(--radius-sm, 8px);
   color: var(--narration-text);
   background: var(--narration-surface);
   font: inherit;
@@ -396,36 +436,37 @@ body.popup-open #ui-controls {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 36px;
+  min-height: 30px;
   cursor: pointer;
 }
 
 #ui-controls .narration-autoplay input {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
   margin: 0;
 }
 
 #ui-controls .narration-transcript {
-  border-top: 1px solid var(--border-subtle);
+  margin-top: 8px;
+  border-top: 1px solid var(--ctrl-line);
 }
 
 #ui-controls .narration-transcript summary {
-  padding: 10px 0 2px;
-  color: var(--accent-gold-hover);
+  padding: 8px 0 2px;
+  color: var(--ctrl-bronze);
   cursor: pointer;
   font-weight: 650;
 }
 
 #ui-controls .narration-transcript p {
-  margin-top: 8px;
-  font-size: 1rem;
-  line-height: 1.6;
+  margin: 6px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
   white-space: pre-line;
 }
 
 #ui-controls .narration-panel :focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--ctrl-focus);
   outline-offset: 2px;
 }
 
@@ -454,9 +495,9 @@ body.popup-open #ui-controls {
   }
 
   #ui-controls .narration-panel {
-    width: min(360px, calc(100vw - max(12px, env(safe-area-inset-right, 0px)) - max(12px, env(safe-area-inset-left, 0px))));
-    max-height: min(66vh, calc(100vh - 246px));
-    max-height: min(66dvh, calc(100dvh - 246px - env(safe-area-inset-bottom, 0px)));
+    width: min(352px, calc(100vw - max(12px, env(safe-area-inset-right, 0px)) - max(12px, env(safe-area-inset-left, 0px))));
+    max-height: min(62vh, calc(100vh - 220px));
+    max-height: min(62dvh, calc(100dvh - 220px - env(safe-area-inset-bottom, 0px)));
   }
 }
 
